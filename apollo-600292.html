@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>电投水电 600292 · 阿波罗个股看板</title>
+<style>
+  :root{
+    --bg:#0d1117; --panel:#161b22; --panel2:#1c2230; --line:#293040;
+    --gold:#e8b84b; --gold2:#f5d27a; --txt:#e6edf3; --sub:#9aa7b8; --muted:#6b7689;
+    --up:#ff5b5b; --down:#2ecc71; --warn:#ffb454; --good:#5ad1a0; --bad:#ff6b6b;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    background:radial-gradient(1200px 600px at 50% -200px,#1a2233 0%,var(--bg) 60%);
+    color:var(--txt);
+    font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",Segoe UI,sans-serif;
+    line-height:1.7; font-size:15px; padding:0 0 60px;
+  }
+  .wrap{max-width:880px;margin:0 auto;padding:0 16px}
+  header.hero{
+    text-align:center;padding:38px 16px 26px;
+    border-bottom:1px solid var(--line);
+    background:linear-gradient(180deg,rgba(232,184,75,.06),transparent);
+  }
+  .brand{letter-spacing:.5em;color:var(--gold);font-size:13px;margin-bottom:10px}
+  h1{font-size:27px;font-weight:700;letter-spacing:.04em}
+  h1 .code{color:var(--gold);font-size:18px;font-weight:500;margin-left:8px}
+  .meta{color:var(--sub);font-size:13px;margin-top:12px}
+  .pricebar{
+    display:flex;justify-content:center;gap:26px;flex-wrap:wrap;
+    margin-top:18px;padding:14px;border:1px solid var(--line);border-radius:12px;
+    background:var(--panel);max-width:620px;margin-left:auto;margin-right:auto;
+  }
+  .pricebar .item{text-align:center}
+  .pricebar .lbl{font-size:11px;color:var(--muted)}
+  .pricebar .val{font-size:20px;font-weight:700;margin-top:2px}
+  .down{color:var(--up)} /* A股红涨绿跌 */
+  .neg{color:var(--down)}
+  .caveat{
+    margin:22px 0;padding:14px 16px;border-radius:10px;
+    background:rgba(255,180,84,.08);border:1px solid rgba(255,180,84,.3);
+    font-size:13px;color:#ffd9a3;
+  }
+  .caveat b{color:var(--warn)}
+  .caveat li{margin-left:18px}
+  section.card{
+    background:var(--panel);border:1px solid var(--line);border-radius:14px;
+    padding:18px 20px;margin:16px 0;
+  }
+  .sec-h{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+  .sec-n{
+    min-width:30px;height:30px;border-radius:8px;display:grid;place-items:center;
+    background:linear-gradient(135deg,var(--gold),#b8862f);color:#1a1205;font-weight:800;font-size:15px;
+  }
+  .sec-t{font-size:17px;font-weight:700}
+  .sec-tag{margin-left:auto;font-size:11px;color:var(--muted);border:1px solid var(--line);padding:2px 8px;border-radius:20px}
+  section.card p{color:var(--txt);margin:6px 0}
+  section.card ul{margin:6px 0 6px 4px;list-style:none}
+  section.card li{padding:3px 0 3px 16px;position:relative;color:var(--sub)}
+  section.card li::before{content:"›";position:absolute;left:0;color:var(--gold)}
+  b.hl{color:var(--gold2)}
+  .x{color:var(--bad)} .ok{color:var(--good)}
+  table{width:100%;border-collapse:collapse;margin:10px 0;font-size:13px}
+  th,td{padding:8px 6px;text-align:center;border-bottom:1px solid var(--line)}
+  th{color:var(--gold);font-weight:600;background:rgba(232,184,75,.05)}
+  td.l,th.l{text-align:left}
+  tr.self td{background:rgba(232,184,75,.09);font-weight:600}
+  .pos{color:var(--up)} .negc{color:var(--down)}
+  .compare th:first-child,.compare td:first-child{text-align:left}
+  .tblwrap{overflow-x:auto}
+  .logic th{background:rgba(46,204,113,.06)}
+  .logic .good-col{color:var(--good)} .logic .bad-col{color:var(--bad)}
+  .strategy{background:linear-gradient(180deg,rgba(232,184,75,.07),var(--panel))}
+  .lvl{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+  .lvl .chip{flex:1;min-width:120px;text-align:center;padding:12px;border-radius:10px;border:1px solid var(--line);background:var(--panel2)}
+  .lvl .chip .k{font-size:11px;color:var(--muted)}
+  .lvl .chip .v{font-size:18px;font-weight:700;margin-top:3px}
+  .chip.res .v{color:var(--up)} .chip.sup .v{color:var(--down)} .chip.stop .v{color:var(--warn)}
+  .takeaway{border-left:3px solid var(--gold);padding:8px 14px;margin:12px 0;color:var(--gold2);background:rgba(232,184,75,.04)}
+  footer{margin-top:26px;padding:18px;text-align:center;color:var(--muted);font-size:12px;border-top:1px solid var(--line)}
+  .small{font-size:12px;color:var(--muted)}
+  .src{font-size:11px;color:var(--muted)}
+  .miss{color:var(--warn);font-weight:600}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="brand">阿 波 罗 · 个 股 看 板</div>
+  <h1>电投水电<span class="code">600292</span></h1>
+  <div class="meta">原「远达环保」· 2025-11 注入五凌电力100% + 长洲水电64.93% · 2026-01 更名 ｜ 水电+新能源+环保 ｜ 总股本 47.64亿 ｜ 总市值 ≈485.5亿</div>
+  <div class="pricebar">
+    <div class="item"><div class="lbl">基准价（2026-11-27 收盘）</div><div class="val down">¥10.19 <span style="font-size:13px">+5.05%</span></div></div>
+    <div class="item"><div class="lbl">PE-TTM（重组后口径·复算）</div><div class="val">36.9x</div></div>
+    <div class="item"><div class="lbl">PB（2026Q3 归母净资产）</div><div class="val">2.15x</div></div>
+    <div class="item"><div class="lbl">综合研判</div><div class="val" style="color:var(--warn);font-size:16px">估值偏贵·等回踩</div></div>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <div class="caveat">
+    <b>⚠ 先说清口径（重组让很多工具数据失真）：</b>
+    <ul>
+      <li>本股在 2025-11 完成「蛇吞象」式重组：总股本 7.81亿 → 43.80亿（2025-11-12）→ 47.64亿（2026-07-27，配套募资）。<b>2025-11 之前的股价、PE/PB 历史分位，对应的是另一家公司（环保为主的远达），不能拿来比。</b></li>
+      <li>工具给出的「静态PE 91.2x」「PE近3年分位 2.1%」「PB全历史分位 87.8%」「流通市值 200亿」「研报 2026 EPS 0.07」都是<b>旧口径或已过时</b>，下面第④段逐条纠正。</li>
+      <li>北向日度数据停在 2024-08，<span class="miss">MISSING</span>；用三季报「香港中央结算」持股代替。水电没有直接对应的期货，煤价、电价没有取到定量数据，<span class="miss">MISSING</span>。</li>
+      <li>行情：腾讯行情 qt.gtimg.cn，时间戳 2026-11-27 16:14，并与 akshare 估值接口（同日 10.19 / PE 36.86 / PB 2.148）交叉核对，两边一致。</li>
+    </ul>
+  </div>
+
+  <!-- 置顶：同行横向对比 -->
+  <section class="card">
+    <div class="sec-h"><div class="sec-n">★</div><div class="sec-t">同行横向对比（置顶）</div><div class="sec-tag">A股水电龙头 · 人工选取</div></div>
+    <p class="small">同行：长江电力（水电绝对龙头）、华能水电（澜沧江）、国投电力（雅砻江控股）、川投能源（雅砻江参股）。行情来自腾讯，2026-11-27 收盘；5日主力来自东财资金流，截至 11-27；ROE 为 2026 年前三季度加权值（新浪财务指标）。</p>
+    <div class="tblwrap">
+    <table class="compare">
+      <thead>
+        <tr><th class="l">公司</th><th>价</th><th>涨幅</th><th>PE-TTM</th><th>PB</th><th>换手</th><th>成交额</th><th>总市值</th><th>5日主力</th><th>ROE(前三季)</th></tr>
+      </thead>
+      <tbody>
+        <tr class="self"><td class="l">电投水电 600292</td><td>10.19</td><td class="pos">+5.05%</td><td><b style="color:var(--bad)">36.86</b></td><td>2.15</td><td>0.55%*</td><td>1.08亿</td><td>485亿</td><td class="negc">−526万</td><td>7.44%</td></tr>
+        <tr><td class="l">长江电力 600900</td><td>31.22</td><td class="negc">−1.82%</td><td>23.39</td><td>3.34</td><td>0.71%</td><td>54.31亿</td><td>7639亿</td><td class="negc">−2895万</td><td>11.66%</td></tr>
+        <tr><td class="l">华能水电 600025</td><td>11.46</td><td class="negc">−1.29%</td><td>25.06</td><td>2.92</td><td>0.22%</td><td>4.77亿</td><td>2135亿</td><td class="negc">−1.20亿</td><td>10.19%</td></tr>
+        <tr><td class="l">国投电力 600886</td><td>16.33</td><td class="negc">−0.67%</td><td>18.81</td><td>1.90</td><td>0.39%</td><td>4.72亿</td><td>1307亿</td><td class="negc">−2380万</td><td>8.70%</td></tr>
+        <tr><td class="l">川投能源 600674</td><td>18.40</td><td class="negc">−1.34%</td><td>18.16</td><td>1.92</td><td>0.58%</td><td>5.21亿</td><td>897亿</td><td class="negc">−3598万</td><td>9.53%</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p class="src">* 电投水电的换手 0.55% 按 19.65 亿股无限售股计算，其中有湘投国际 11.84 亿股（2026-11-12 解禁，但仍受业绩补偿承诺约束，见⑥）。扣掉这部分，真正在市场上流通的约 7.7 亿股，按此算当日换手约 1.4%。川投能源的利润主要来自雅砻江投资收益，它的净利率指标不可比，所以没有列。</p>
+    <div class="takeaway">
+      <b>相对位置：</b>11-27 同行全部收跌，只有电投水电逆势涨 5%（主力净流出、散户小单净流入 2254 万；没有查到当天的新公告，<b>上涨原因未核实</b>）。
+      它的 <b class="hl">PE 36.9x 是同行最高</b>（同行 18–25x），<b class="hl">ROE 7.4% 是同行最低</b>，PB 2.15x 在中间，市值最小。
+      <br><b style="color:var(--gold)">结论：</b>在估值上它是「资产注入平台溢价股」：市场为国家电投「3 年内注入其他水电」的承诺和 2026 年丰水的高利润付了溢价，而不是因为它比同行更赚钱。
+    </div>
+  </section>
+
+  <!-- 重组核心 -->
+  <section class="card">
+    <div class="sec-h"><div class="sec-n">R</div><div class="sec-t">重组核心事实（公告核实）</div><div class="sec-tag">交易全貌</div></div>
+    <div class="tblwrap">
+    <table>
+      <thead><tr><th class="l">项目</th><th class="l">内容</th><th class="l">来源</th></tr></thead>
+      <tbody>
+        <tr><td class="l">注入资产</td><td class="l">五凌电力 100%（中国电力出 63%、湘投国际出 37%）+ 长洲水电 64.93%（广西公司）；评估基准日 2024-10-31</td><td class="l src">上市公告书 2025-11-17</td></tr>
+        <tr><td class="l">交易对价</td><td class="l"><b class="hl">合计 271.80 亿元</b>：五凌 242.67 亿（评估值 246.67 亿，扣除基准日后的分红）+ 长洲 29.12 亿（评估值 30.68 亿）</td><td class="l src">同上</td></tr>
+        <tr><td class="l">支付方式</td><td class="l">股份 235.76 亿元，<b class="hl">6.55 元/股</b>，发行 <b>35.99 亿股</b>（中国电力 20.17 亿、湘投 11.84 亿、广西 3.98 亿）；现金 36.04 亿元</td><td class="l src">同上</td></tr>
+        <tr><td class="l">过户 / 登记</td><td class="l">五凌 2025-10-30 过户；新股 2025-11-12 登记，总股本变为 43.80 亿</td><td class="l src">同上</td></tr>
+        <tr><td class="l">配套募资</td><td class="l">上限 50 亿，<b class="hl">实际募得 43.62 亿元</b>（净额 43.28 亿），<b>11.36 元/股</b>，发行 3.84 亿股，15 名认购方（工银投资 25 亿，占 2.20 亿股），锁定 6 个月；2026-07-27 登记，总股本变为 <b>47.64 亿</b></td><td class="l src">发行结果公告 2026-07-31</td></tr>
+        <tr><td class="l">控制权</td><td class="l">控股股东变为中国电力（42.33%），实际控制人仍是国家电投。国家电投合计控制 57.86%；湘投国际持有 24.86%</td><td class="l src">三季报 2026-10-31；增持公告 2026-11-21</td></tr>
+        <tr><td class="l">业绩承诺（2025–2027）</td><td class="l">五凌收益法资产：3.06 / 3.33 / 3.53 亿；长洲水电：3.21 / 3.38 / 3.43 亿（扣非净利，按累计数考核，先用股份补偿）。<b class="ok">2025 年实际完成：五凌 3.40 亿（111%），长洲 4.18 亿（130%），不需要补偿</b>；做减值测试的资产也没有减值</td><td class="l src">上市公告书；独立财务顾问核查意见 2026-04-17</td></tr>
+        <tr><td class="l">同业竞争承诺</td><td class="l">国家电投承诺：重组完成后 <b class="hl">3 年内</b>（大约到 2028-11），把集团旗下其他水电资产陆续注入，前提是满足条件</td><td class="l src">上市公告书</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p class="small" style="margin-top:6px"><b>解禁时间表：</b></p>
+    <ul>
+      <li><b>已解禁</b>：湘投国际 11.84 亿股，<b>2026-11-12 上市流通</b>（占 24.86%）。但它在业绩补偿协议里承诺：锁定期满后、业绩补偿和减值测试补偿履行完毕前，不转让这些股份（协议另有约定的除外）。补偿期到 2027 年，减值测试在期满后 4 个月内完成，所以<b class="hl">实际上大约到 2028 年上半年都不能卖</b>。这是根据协议推出来的，以公司后续公告为准。<span class="src">（限售股流通公告 2026-11-07）</span></li>
+      <li><b>配套募资 3.84 亿股</b>：2026-07-27 起锁 6 个月，<b class="hl">大约 2027-01 下旬解禁</b>（按规则推算，以正式公告为准）。这批股的成本是 11.36 元，比现价高 11.5%。</li>
+      <li><b>国家电投原有的 3.42 亿股</b>：重组完成后锁 18 个月，<b>大约 2027-05</b>。增持期间及法定期限内也承诺不减持。</li>
+      <li><b>中国电力 20.17 亿股、广西 3.98 亿股</b>：锁 36 个月，到 <b>2028-11</b>。如果发行后 6 个月内股价低于 6.55 元，会自动延长 6 个月；这段时间股价一直远高于 6.55 元，大概率不会触发，但没有查到正式确认。</li>
+    </ul>
+  </section>
+
+  <!-- ① 基本面 -->
+  <section class="card">
+    <div class="sec-h"><div class="sec-n">①</div><div class="sec-t">基本面</div><div class="sec-tag">重组前后分开看</div></div>
+    <div class="tblwrap">
+    <table>
+      <thead><tr><th class="l">口径</th><th>营收</th><th>归母净利</th><th>总资产</th><th>资产负债率</th><th>股本</th></tr></thead>
+      <tbody>
+        <tr><td class="l">重组前·远达 2024 实际</td><td>47.22亿</td><td>0.36亿</td><td>95.0亿</td><td>41.2%</td><td>7.81亿</td></tr>
+        <tr><td class="l">重组后备考 2024</td><td>116.46亿</td><td>8.85亿</td><td>682.6亿</td><td>71.6%</td><td>43.80亿</td></tr>
+        <tr><td class="l">重组后备考 2023（枯水年）</td><td>94.93亿</td><td class="negc">−2.58亿</td><td>670.0亿</td><td>71.3%</td><td>43.80亿</td></tr>
+        <tr><td class="l">2025 年报（同一控制下合并）</td><td>121.52亿</td><td>5.32亿</td><td>635.7亿</td><td>67.5%</td><td>43.80亿</td></tr>
+        <tr class="self"><td class="l">2026 前三季度（实际）</td><td>90.78亿</td><td><b>14.38亿</b></td><td>704.8亿</td><td>62.4%</td><td>47.64亿</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p class="src">来源：备考数据出自上市公告书（2025-11-17，致同备考审阅）；2025 年报摘要（2026-04-17）；2026 三季报（2026-10-31）。2025 年报的负债率按 429.11 亿 ÷ 635.66 亿计算。</p>
+    <ul>
+      <li>2026 年第三季度单季：营收 30.23 亿（+11.5%），归母 2.48 亿（+107%）。前三季度归母 +120%（与上年调整后的口径比）。公司解释是<b class="hl">来水好于上年同期</b>。</li>
+      <li>前三季度扣非归母 14.33 亿，非经常性损益只有 0.05 亿，<b class="ok">利润质量干净</b>。经营现金流 34.78 亿。</li>
+      <li>结构：控股水电 586 万千瓦，新能源 326.68 万千瓦，清洁能源占 100%。环保业务 2025 年营收 43.39 亿，但利润总额只有 0.1 亿，基本是拖累。<span class="src">（2025 年报摘要）</span></li>
+      <li><b class="x">风险：2023 年备考亏 2.58 亿</b>，说明五凌（沅水、资水流域）对来水非常敏感，盈利波动远大于长江电力。</li>
+    </ul>
+  </section>
+
+  <!-- ② 资金面 -->
+  <section class="card">
+    <div class="sec-h"><div class="sec-n">②</div><div class="sec-t">资金面</div><div class="sec-tag">国家队托底 · 主力未进</div></div>
+    <ul>
+      <li><b class="hl">实际控制人增持</b>：国家电投计划在 2026-11-03 至 2027-05-02 增持 2–3 亿元。截至 11-20，旗下国家电投创新投资已买入 1,136.84 万股，花了 1.145 亿元，<b>均价约 10.07 元</b>（按公告金额 ÷ 股数计算），完成下限的 57%。<b>至少还要再买 0.855 亿元</b>。<span class="src">（增持进展公告 2026-11-21）</span></li>
+      <li>东财主力资金：11-27 净流出 163 万，近 5 日合计净流出 526 万，<b>相对每天约 1 亿的成交额，量很小</b>。11-27 涨 5% 时小单净流入 2254 万、中单净流出 2090 万，<b class="x">小单净流入较多，但订单大小不能识别真实投资者身份</b>。</li>
+      <li>北向：日度数据 <span class="miss">MISSING</span>（接口停在 2024-08）。香港中央结算在三季度末持有 988 万股（0.21%），重组登记后是 1709 万股，减少了。<span class="src">（上市公告书 / 三季报）</span></li>
+    </ul>
+  </section>
+
+  <!-- ③ 股东结构 -->
+  <section class="card">
+    <div class="sec-h"><div class="sec-n">③</div><div class="sec-t">股东结构</div><div class="sec-tag">高度集中 · 真实流通盘小</div></div>
+    <ul>
+      <li>截至 2026-09-30：中国电力 42.33%｜湘投国际 24.86%｜广西公司 8.36%｜国家电投 7.17%｜工银投资 4.62%｜重庆城投 0.75%｜国新投资 0.37% <span class="src">（三季报）</span></li>
+      <li>前五大股东合计约 87%。真正能自由交易的股份大约 7.7 亿股，按现价约 78 亿元，<b class="hl">盘子比账面市值小得多</b>，涨跌都容易被放大。</li>
+      <li>股东户数：9-30 是 40,458 户 → 10-20 是 39,455 户 → <b>11-20 是 39,271 户</b>，在持续减少，筹码在集中。<span class="src">（东财户数；上交所 e 互动 11-27 回复）</span></li>
+      <li>重庆城投从重组时的 6,698 万股减到 3,592 万股，<b class="x">两期披露间持股减少，不代表当前仍在减持</b>。<span class="src">（上市公告书 vs 三季报）</span></li>
+    </ul>
+  </section>
+
+  <!-- ④ 估值 -->
+  <section class="card">
+    <div class="sec-h"><div class="sec-n">④</div><div class="sec-t">估值（按重组后口径复算）</div><div class="sec-tag">PE贵 · PB中性</div></div>
+    <ul>
+      <li><b>总市值</b> = 10.19 × 47.6419 亿股 = <b class="hl">485.47 亿</b>（与腾讯数据一致）</li>
+      <li><b>TTM 归母净利</b> = 2026 前三季度 14.379 亿 + 2025 年第四季度（调整后）。第四季度 = 2025 全年 5.322 亿 − 2025 前三季度调整后 6.530 亿 = <b>−1.208 亿</b>（推算）→ TTM = <b class="hl">13.17 亿</b> → EPS 0.276 → <b class="hl">PE-TTM 36.9x</b>。与腾讯的 36.86 完全一致，<b class="ok">交叉核对通过</b>。</li>
+      <li><b>PB</b> = 485.47 ÷ 2026-09-30 归母净资产 225.98 亿 = <b class="hl">2.15x</b>（每股净资产 4.74 元），与 akshare 的 2.148 一致。</li>
+      <li><b>2026 年预估 PE（情景测算，不是预测）</b>：第四季度是水电枯季，上年同期亏 1.21 亿。假设今年第四季度在 −1 亿到 +1.5 亿之间，全年归母 13.4–15.9 亿 → 按全部股本算 EPS 0.28–0.33 → <b>PE 30.5–36x</b>。</li>
+      <li>同行对照：如果按同行 PE 18–25x 估 2026 年利润，每股约 5.1–8.3 元；如果按同行 PB 1.9–3.3x，每股约 9.0–15.8 元。<b class="hl">两种方法差距很大，根本原因是它的 ROE 只有 7–8%</b>，还背着环保业务和较高的负债。</li>
+      <li>股息：2025 年每股派 0.061 元（分红率 50.2%），按现价<b class="x">股息率约 0.6%</b>，远低于水电同行。<span class="src">（权益分派公告 2026-05-23）</span></li>
+    </ul>
+    <p class="small"><b style="color:var(--warn)">工具给出的旧口径（已纠正）：</b>
+      ① 静态 PE 91.2x 是用 2025 年报归母 5.32 亿算的，那一年湘投 37% 的权益在并表前算在少数股东里，所以利润被压低，不能代表重组后的盈利能力；
+      ② PE 近 3 年分位 2.1%、全历史 15.2%，PB 全历史分位 87.8%：历史数据是重组前的远达环保（那时 PE 最高到 19365x），<b>分位没有意义</b>；
+      ③ 流通市值 200 亿、换手 0.55%：把湘投受承诺约束的 11.84 亿股算进了流通盘；K 线接口里的流通股本 16.24 亿也是过时数据；
+      ④ 研报只有 1 篇（西南证券，2025-09-12），2026 年 EPS 预测 0.07，与实际前三季度 0.32 差很远，已过时，<b>一致预期 <span class="miss">MISSING</span></b>；
+      ⑤ 三季报 EPS 0.32 是按加权股本算的（配套募资 7 月才进来），按全部 47.64 亿股算是 0.302。</p>
+  </section>
+
+  <!-- ⑤ 期货关联 -->
+  <section class="card">
+    <div class="sec-h"><div class="sec-n">⑤</div><div class="sec-t">期货 / 外部变量关联</div><div class="sec-tag">没有直接期货</div></div>
+    <ul>
+      <li>水电没有直接对应的期货。真正的驱动变量是<b class="hl">来水</b>（沅水、资水、湘水、西江）和<b class="hl">湖南、广西的市场化电价</b>。</li>
+      <li>动力煤价格会通过火电定价间接影响湖南、广西的市场电价：煤价涨对水电电价有利，煤价跌不利。本期没有取到煤价和电价数据，<span class="miss">MISSING</span>。</li>
+      <li>年报提到的不利因素：广西电力供需阶段性宽松，水电要分摊不平衡电费、做政策性让利；新能源电价在下行。<span class="src">（2025 年报摘要）</span></li>
+      <li>利率：有息负债大约 327 亿（短期借款 62.7 + 一年内到期 10.4 + 长期借款 233.9 + 应付债券 10.0 + 其他流动负债 10.2，<b>估算</b>）。前三季度财务费用 6.76 亿，同比 −10%，<b>降息对它的弹性比同行大</b>。</li>
+    </ul>
+  </section>
+
+  <!-- ⑥ 技术面 -->
+  <section class="card">
+    <div class="sec-h"><div class="sec-n">⑥</div><div class="sec-t">技术面</div><div class="sec-tag">底部震荡 · 弱修复</div></div>
+    <ul>
+      <li>均线：MA5 10.05｜MA10 10.08｜MA20 10.07｜<b>MA60 10.86</b>｜MA120 11.82｜MA250 12.98。短期均线粘在一起，<b>中长期均线都在头顶向下压</b>。</li>
+      <li>MACD 在零轴下方金叉（DIF −0.142 &gt; DEA −0.180，红柱 +0.076）；RSI14 54.7，中性。</li>
+      <li>区间：近 20 日 9.37–10.39；近 60 日 9.37–12.62；近 250 日 9.37–16.59。60 日跌 18.6%，250 日跌 23.6%。</li>
+      <li>筹码（东财）：平均成本 <b>11.60</b>，获利盘只有 27.9%，70% 筹码集中在 10.09–12.67。<b class="x">上方套牢盘很重</b>。</li>
+      <li>量能：近 5 日均量 ÷ 近 20 日均量 = 0.96，量能平稳。11-27 放量到 1.08 亿，收复了 MA5、10、20。</li>
+    </ul>
+    <p class="src">K 线和指标来自 akshare 前复权日线，截至 2026-11-27；筹码来自东财。</p>
+  </section>
+
+  <!-- ⑦ 催化剂 -->
+  <section class="card">
+    <div class="sec-h"><div class="sec-n">⑦</div><div class="sec-t">催化剂 / 时间表</div><div class="sec-tag">正反两面</div></div>
+    <ul>
+      <li><span class="ok">＋</span> 实际控制人还要增持至少 0.855 亿元，期限到 2027-05-02。</li>
+      <li><span class="ok">＋</span> 国家电投承诺 3 年内注入其他水电（具体资产和时间都没有公告，<b>只是预期</b>）。</li>
+      <li><span class="ok">＋</span> 2026-11-01 起托管国家电投重庆公司，每年收 6700 万元（含税）管理费。<span class="src">（三季报）</span></li>
+      <li><span class="ok">＋</span> 2026 年来水偏丰：2026 年报（大约 2027-04）可能受益于较好来水，但不能确定是利润高点，2026 年业绩承诺完成的概率较高。</li>
+      <li><span class="x">－</span> <b>大约 2027-01 下旬，配套募资 3.84 亿股解禁</b>，成本 11.36 元，股价反弹到这一带会有抛压。</li>
+      <li><span class="x">－</span> 大约 2027-05，国家电投原有 3.42 亿股解禁（它承诺增持期内不减持）。</li>
+      <li><span class="x">－</span> 2027 年如果回到枯水年（参考 2023 年备考亏损），利润会大幅回落；业绩承诺按累计数考核，2027 年是关键。</li>
+    </ul>
+  </section>
+
+  <!-- ⑧ 矛盾链 -->
+  <section class="card logic">
+    <div class="sec-h"><div class="sec-t">⚖ 矛盾链 —— 一只「平台溢价 + 丰水高点」股</div></div>
+    <table>
+      <thead><tr><th class="l good-col">利好</th><th class="l bad-col">利空 / 风险</th></tr></thead>
+      <tbody>
+        <tr><td class="l">前三季度归母 14.38 亿，+120%，扣非占 99.6%</td><td class="l">利润靠丰水：2023 年备考亏 2.58 亿，第四季度又是枯季，2026 年可能就是高点</td></tr>
+        <tr><td class="l">国家电投承诺 3 年内注入其他水电，平台定位明确</td><td class="l">PE 36.9x 是同行最高，ROE 7.4% 是同行最低，溢价可能部分来自「注入预期」，还没有任何具体方案</td></tr>
+        <tr><td class="l">实际控制人增持 2–3 亿，均价约 10.07，给出托底价位参考</td><td class="l">配套募资 3.84 亿股成本 11.36，约 2027-01 解禁；平均成本 11.60，获利盘只有 28%</td></tr>
+        <tr><td class="l">湘投 11.84 亿股虽然解禁，但受补偿承诺约束，大约到 2028 年都卖不了</td><td class="l">市场容易把「24.86% 已解禁」当作抛压，可能就是 60 日跌 18.6% 的原因之一（推测）</td></tr>
+        <tr><td class="l">财务费用同比 −10%，降息弹性大；募资后负债率降到 62%</td><td class="l">有息负债约 327 亿；环保业务几乎不赚钱；股息率只有 0.6%，对红利资金没有吸引力</td></tr>
+      </tbody>
+    </table>
+    <div class="takeaway"><b>本质矛盾：</b>「水电平台 + 注入预期」的叙事 ↔ 当下盈利能力（ROE、股息率）明显不如同行。<b>PB 看不贵，PE 和股息率看很贵</b>。短期有国家电投增持支持（不保证股价底部），但上方有配套募资解禁和套牢盘压着，推测股价可能在 9.4–11.4 元之间震荡（判断，非测算）。</div>
+  </section>
+
+  <!-- ⑨ 操作策略 -->
+  <section class="card strategy">
+    <div class="sec-h"><div class="sec-t">🎯 ⑨ 操作策略（基准价 ¥10.19，2026-11-27 收盘）</div></div>
+    <ul>
+      <li><b class="hl">短期（1–4 周）：不追。</b>11-27 的 +5% 是逆着板块涨的，没有公告支撑，主力也是净流出。等回踩 <b>10.05–10.10</b>（均线粘合处，也接近国家电投增持均价 10.07），而且缩量企稳时，可以轻仓试探。</li>
+      <li><b class="hl">分批止盈：</b>第一档 <b>10.86</b>（MA60）；第二档 <b>11.36–11.60</b>（配套募资成本 / 平均持仓成本），能否突破仍需量价验证，发行成本不是必然卖出价。</li>
+      <li><b class="hl">中期（1–2 个季度）：</b>重点看三件事：① 国家电投有没有公告具体的水电注入方案；② 2026 年报（大约 2027-04）利润能否 ≥14 亿，2026 年业绩承诺能否完成；③ 2027-01 配套募资解禁时的承接情况。</li>
+      <li><b class="hl">失效条件（任一出现就离场或放弃这套计划）：</b>
+        ① 收盘跌破 <b>9.37</b>（60 日和 250 日低点，增持托底失效）；
+        ② 国家电投增持中止或提前终止；
+        ③ 湘投国际公告减持计划，或补偿承诺有变化；
+        ④ 2026 年第四季度或 2027 年来水明显偏枯，业绩承诺累计完成率跌破 100%。</li>
+    </ul>
+    <div class="lvl">
+      <div class="chip res"><div class="k">压力位</div><div class="v">10.86 / 11.36–11.60</div></div>
+      <div class="chip sup"><div class="k">支撑位</div><div class="v">10.05–10.10 / 9.37</div></div>
+      <div class="chip stop"><div class="k">止损 / 失效</div><div class="v">收盘 &lt; 9.37</div></div>
+    </div>
+    <p class="small" style="margin-top:10px">价位依据：均线和区间高低点来自 akshare 日线（11-27）；10.07 来自增持公告（11-21）推算的均价；11.36 来自配套募资发行价；11.60 来自东财筹码平均成本。</p>
+  </section>
+
+  <footer>
+    本页是基于公开行情、交易所公告和第三方数据接口的<b>研究参考，不是投资建议</b>。市场有风险，决策请自己负责。<br>
+    数据来源：腾讯行情 / akshare / 东方财富（行情、资金、筹码、户数，截至 2026-11-27）；巨潮资讯公告：上市公告书（2025-11-17）、重组进展（2025-12-29）、2025 年报摘要和业绩承诺核查意见（2026-04-17）、权益分派（2026-05-23）、配套募资发行结果（2026-07-31）、2026 三季报（2026-10-31）、增持计划和进展（2026-11-03 / 11-21）、限售股流通（2026-11-07）。<br>
+    缺失项：北向日度、煤价和电价定量数据、券商一致预期、11-27 上涨原因、配套募资和国家电投股份的准确解禁日（标注的是推算值）。<br>
+    <span class="small">阿波罗框架 · 生成于 2026-11-30</span>
+  </footer>
+
+</div>
+</body>
+</html>
