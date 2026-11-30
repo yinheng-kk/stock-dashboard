@@ -454,7 +454,7 @@ main > *:nth-child(4) { animation-delay: 0.24s; }
 
 <header class="hdr">
   <div class="hdr-title">
-    <h1>阿波策略 1 <span class="sub">· 26 板块分时净流入 · 实时 live</span></h1>
+    <h1>阿波策略 1 <span class="sub">· 板块分时净流入 · 实时 live</span></h1>
     <span id="livePill" class="live-pill closed"><span class="dot"></span><span id="liveText">初始化</span></span>
   </div>
   <div class="hdr-meta" id="metaLine">&mdash;</div>
@@ -469,7 +469,7 @@ main > *:nth-child(4) { animation-delay: 0.24s; }
 
 <section class="chart-wrap" aria-label="分时净流入曲线">
   <div class="chart-topbar">
-    <span>累计净流入（单位：亿元） · 26 个板块</span>
+    <span>累计净流入（单位：亿元） · <span id="secCnt">--</span> 个板块</span>
     <span>当前时点 <span id="tNow" class="big">&mdash;</span></span>
   </div>
   <div id="chart"><div class="placeholder">正在拉取首帧数据...</div></div>
@@ -511,7 +511,7 @@ main > *:nth-child(4) { animation-delay: 0.24s; }
 </section>
 
 <footer class="foot">
-  数据源：东方财富 push2（浏览器直连，多节点自动切换）· 主力净流入累计（超大单+大单）· 盘中每 2s 刷新排行与末端点、分时曲线 20s 刷新 ·
+  数据源：东方财富 push2（浏览器直连，多节点自动切换）· 主力净流入累计（超大单+大单）· 盘中每 5s 刷新排行与末端点、分时曲线 60s 刷新（取数失败自动退避并改显示快照） ·
   静态复盘版 <a href="https://a1084772800.github.io/tianjige-form/render.html?id=fund-flow-timeline-latest" target="_top">fund-flow-timeline-latest</a>
 </footer>
 
@@ -523,40 +523,74 @@ main > *:nth-child(4) { animation-delay: 0.24s; }
    纯函数、无 DOM 依赖：页面与 node 校验/快照脚本共用同一份代码。
    板块列表：push2 clist（主力净流入 f62、涨跌幅 f3），分时：fflow/kline klt=1（主力净流入累计）。
    东财 push2 对 Origin:null 回 Access-Control-Allow-Origin，sandbox iframe 可直接 fetch。 */
-const EM_HOSTS = ['40.push2.eastmoney.com','29.push2.eastmoney.com','push2.eastmoney.com','8.push2.eastmoney.com','23.push2.eastmoney.com',
-  '25.push2.eastmoney.com','31.push2.eastmoney.com','34.push2.eastmoney.com','39.push2.eastmoney.com',
-  '40.push2.eastmoney.com','46.push2.eastmoney.com','50.push2.eastmoney.com','74.push2.eastmoney.com',
-  '78.push2.eastmoney.com','83.push2.eastmoney.com','89.push2.eastmoney.com','98.push2.eastmoney.com',
-  'push2delay.eastmoney.com'];
+const EM_HOSTS = ['push2.eastmoney.com','push2delay.eastmoney.com','29.push2.eastmoney.com','23.push2.eastmoney.com',
+  '40.push2.eastmoney.com','8.push2.eastmoney.com','25.push2.eastmoney.com','31.push2.eastmoney.com','34.push2.eastmoney.com',
+  '39.push2.eastmoney.com','46.push2.eastmoney.com','50.push2.eastmoney.com','74.push2.eastmoney.com',
+  '78.push2.eastmoney.com','83.push2.eastmoney.com','89.push2.eastmoney.com','98.push2.eastmoney.com'];
 const EM_PICK = { conceptIn: 10, conceptOut: 10, industryIn: 8 };   /* 合计约 28 条，与原服务一致 */
-/* 统计口径类“伪概念”（非题材，体量巨大会压扁其他曲线），不参与排行 */
-const EM_SKIP = /^(昨日|融资融券|沪股通|深股通|标准普尔|富时罗素|MSCI|HS300|上证50|上证180|上证380|深证100|深成500|创业板综|央视50)/;
-const EM_POINTS_TTL = 20000;   /* 分时曲线缓存 20s（分钟级数据，无需每 2s 重拉 28 条） */
+/* 统计口径/持仓/风格/财报/指数成分类“伪概念”（非题材，体量巨大会压扁其他曲线），不参与排行（2026-11-30 按东财现有概念板块全量名单补齐） */
+const EM_SKIP = new RegExp('^(昨日|融资融券|沪股通|深股通|标准普尔|富时罗素|MSCI|HS300|上证(50|180|380)|深证100|深成500|创业板综|创业成份|央视50|中证500'
+  + '|\\d{4}(一季报|中报|三季报|年报)|(基金|机构|QFII|社保|私募|信托|券商|保险|北上)(重仓|新进|增仓|减仓)|证金持股|大基金持股|养老金$|券商金股|外资背景'
+  + '|大盘|中盘|小盘|微盘|最近多板|百元股|低价股|破净股|长期破净|红利破净|破发股|破增发价|定增破发|定增预案|增发预案|(高|低)市(盈|净)率|微利股|连续亏损'
+  + '|高成长股|价值股|红利股|超跌股|反转股|趋势股|周期股|题材股|权重股|行业龙头|茅指数|宁组合|历史新高|近期新高|百日新高|东方财富热股|密集调研|风险提示|近期摘帽'
+  + '|ST股|股权(集中|分散|激励|转让)|(回购|减持|增持)计划|举牌|转债标的|次新股|AH股|AB股|B股|GDR|科创板做市|海外业务)|风格$');
+const EM_POINTS_TTL = 60000;   /* 分时曲线缓存 60s（分钟级数据，末端点另由榜单实时对齐；降低请求量，避免触发东财按 IP 限流断连） */
 const EM_VG_TTL = 30000;
-const emState = { hostIdx: 0, pts: {}, vg: {}, getUniverse: null, via: {} };
+/* 取数节奏（2026-11-30 修）：原来 18 个节点逐个串行、每个 4s，单次请求最坏卡 72s，页面长时间停在“初始化”、快照兜底也出不来。
+   现改为“对冲并发”：先打上次可用节点，700ms 未回再加开下一节点（同时最多 3 路），失败立即换节点；单次请求总时限 9s；
+   失败节点冷却 60s 排到队尾。 */
+const EM_REQ_TIMEOUT = 5000, EM_STAGGER = 700, EM_MAX_PARALLEL = 3, EM_MAX_TRIES = 5, EM_DEADLINE = 9000, EM_COOLDOWN = 60000;
+const emState = { hostIdx: 0, bad: {}, pts: {}, vg: {}, getUniverse: null, via: {} };
 
-function emFetchJson(url, ms) {
-  const ctl = (typeof AbortController !== 'undefined') ? new AbortController() : null;
+function emFetchJson(url, ms, ctl) {
+  ctl = ctl || ((typeof AbortController !== 'undefined') ? new AbortController() : null);
   const timer = ctl ? setTimeout(() => ctl.abort(), ms || 5000) : null;
   return fetch(url, { cache: 'no-store', signal: ctl ? ctl.signal : undefined })
     .then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
     .finally(() => { if (timer) clearTimeout(timer); });
 }
-/* 多主机轮换：部分 push2 节点会直接断连，失败自动换下一台并记住可用节点 */
-async function emGet(path, params) {
-  const qs = Object.keys(params).map(k => k + '=' + encodeURIComponent(params[k])).join('&');
-  let lastErr = null;
-  const tries = EM_HOSTS.length;   /* push2 节点断连通常是即时 reset，轮完全部节点也很快 */
-  for (let k = 0; k < tries; k++) {
-    const idx = (emState.hostIdx + k) % EM_HOSTS.length;
-    try {
-      const j = await emFetchJson('https://' + EM_HOSTS[idx] + path + '?' + qs, 4000);
-      if (!j || !j.data) throw new Error('empty data');
-      emState.hostIdx = idx;
-      return j.data;
-    } catch (e) { lastErr = e; }
+function emHostOrder() {
+  const now = Date.now(), first = emState.hostIdx, good = [], cooled = [];
+  for (let k = 0; k < EM_HOSTS.length; k++) {
+    const idx = (first + k) % EM_HOSTS.length;
+    (now - (emState.bad[idx] || 0) < EM_COOLDOWN && k > 0 ? cooled : good).push(idx);
   }
-  throw new Error('东财全部节点失败: ' + (lastErr && lastErr.message));
+  return good.concat(cooled);
+}
+/* 多节点对冲：部分 push2 节点会断连/超时/返回无 CORS 头的错误页，首个成功的结果胜出，其余请求中止 */
+function emGet(path, params) {
+  const qs = Object.keys(params).map(k => k + '=' + encodeURIComponent(params[k])).join('&');
+  const order = emHostOrder().slice(0, EM_MAX_TRIES);   /* 单次最多试 5 个节点，全线失败时不狂刷请求 */
+  return new Promise((resolve, reject) => {
+    let settled = false, next = 0, inflight = 0, lastErr = null, stagger = null;
+    const ctls = [];
+    const deadline = setTimeout(() => finish(new Error('超时 ' + EM_DEADLINE / 1000 + 's')), EM_DEADLINE);
+    function finish(err, data) {
+      if (settled) return;
+      settled = true; clearTimeout(deadline); clearTimeout(stagger);
+      ctls.forEach(c => { try { c && c.abort(); } catch (e) {} });
+      if (err) reject(new Error('东财节点均失败: ' + ((lastErr && lastErr.message) || err.message))); else resolve(data);
+    }
+    function launch() {
+      if (settled || next >= order.length || inflight >= EM_MAX_PARALLEL) return;
+      const idx = order[next++]; inflight++;
+      const ctl = (typeof AbortController !== 'undefined') ? new AbortController() : null; ctls.push(ctl);
+      emFetchJson('https://' + EM_HOSTS[idx] + path + '?' + qs, EM_REQ_TIMEOUT, ctl).then(j => {
+        if (!j || !j.data) throw new Error('empty data');
+        emState.hostIdx = idx; delete emState.bad[idx];
+        finish(null, j.data);
+      }).catch(e => {
+        inflight--;
+        if (settled) return;
+        lastErr = e; emState.bad[idx] = Date.now();
+        if (next >= order.length && inflight === 0) return finish(e);
+        launch();
+      });
+      clearTimeout(stagger);
+      stagger = setTimeout(launch, EM_STAGGER);
+    }
+    launch();
+  });
 }
 function emNum(v) { const n = Number(v); return (v === '-' || v === null || v === undefined || isNaN(n)) ? null : n; }
 function emYi(v) { const n = emNum(v); return n === null ? null : Math.round(n / 1e6) / 100; }
@@ -646,7 +680,16 @@ function emToSector(x, group) {
   return { code: x.f12, name: x.f14, group: group, net_inflow_yi: emYi(x.f62), pct: emNum(x.f3), points: [] };
 }
 /* 产出与原 LIVE_API 同结构：{ts,generated_at,date,market_status,count,sources,sectors:[{code,name,group,net_inflow_yi,pct,points}]} */
-async function emFetchLive(opts) {
+/* 同一时刻只跑一轮主图取数：网络差时上一轮还没回来就复用它，避免请求越堆越多 */
+function emFetchLive(opts) {
+  if (emState.liveInflight) return emState.liveInflight;
+  const p = emFetchLiveRun(opts);
+  emState.liveInflight = p;
+  const clear = () => { if (emState.liveInflight === p) emState.liveInflight = null; };
+  p.then(clear, clear);
+  return p;
+}
+async function emFetchLiveRun(opts) {
   opts = opts || {};
   const ttl = opts.pointsTtl != null ? opts.pointsTtl : EM_POINTS_TTL;
   const res = await Promise.allSettled([
@@ -672,10 +715,13 @@ async function emFetchLive(opts) {
 
   const now = Date.now();
   const stale = sectors.filter(s => !emState.pts[s.code] || now - emState.pts[s.code].t > ttl);
-  await emMapLimit(stale, 6, async s => {
+  /* 分时曲线给 12s 预算：超时先用已缓存的曲线出图（榜单仍是实时），未完成的请求在后台继续填缓存，下一轮自动补上 */
+  const ptsJob = emMapLimit(stale, 4, async s => {
     const p = await emPoints(s.code);
     if (p.points.length) emState.pts[s.code] = { t: Date.now(), date: p.date, points: p.points };
   });
+  if (opts.waitAllPoints) await ptsJob;
+  else await Promise.race([ptsJob, new Promise(r => setTimeout(r, opts.pointsBudget || 12000))]);
   let date = null;
   sectors.forEach(s => {
     const c = emState.pts[s.code];
@@ -733,14 +779,46 @@ const VG_TOP_SECTORS = 5;
 const VG_TOP_STOCKS = 3;
 let lastIndustryList = null, lastIndustryTs = 0;
 let snapshotCache = null;
+let liveShown = false, vgLiveShown = false;   /* 实时数据到过之后，快照不再覆盖 */
+const LIVE_DEADLINE = 25000;   /* 主图单轮取数总时限，超时即用快照兜底 */
 emState.getUniverse = async () => (await loadSnapshot()).universe;
 async function loadSnapshot() {
   if (snapshotCache && Date.now() - snapshotCache.t < 60000) return snapshotCache.data;
-  const r = await fetch(SNAPSHOT_URL + '?t=' + Date.now(), { cache: 'no-store' });
-  if (!r.ok) throw new Error('snapshot HTTP ' + r.status);
-  const data = await r.json();
-  snapshotCache = { t: Date.now(), data: data };
-  return data;
+  const ctl = (typeof AbortController !== 'undefined') ? new AbortController() : null;
+  const timer = ctl ? setTimeout(() => ctl.abort(), 10000) : null;
+  try {
+    const r = await fetch(SNAPSHOT_URL + '?t=' + Date.now(), { cache: 'no-store', signal: ctl ? ctl.signal : undefined });
+    if (!r.ok) throw new Error('snapshot HTTP ' + r.status);
+    const data = await r.json();
+    snapshotCache = { t: Date.now(), data: data };
+    return data;
+  } finally { if (timer) clearTimeout(timer); }
+}
+function withTimeout(p, ms, label) {
+  let t;
+  return Promise.race([p, new Promise((_, rej) => { t = setTimeout(() => rej(new Error(label + ' 超时 ' + ms / 1000 + 's')), ms); })])
+    .finally(() => clearTimeout(t));
+}
+function snapshotLive(snap) {
+  const data = snap && snap.live;
+  if (!data || !(data.sectors || []).length) throw new Error('snapshot empty');
+  return Object.assign({}, data, { source: 'snapshot', market_status: 'closed' });
+}
+/* 首屏：3s 内实时数据没到，先摆出快照（标注非实时），实时数据到了自动替换 */
+function showSnapshotIfSlow() {
+  setTimeout(async () => {
+    try {
+      if (!liveShown) { const snap = await loadSnapshot(); if (!liveShown) applyData(snapshotLive(snap)); }
+    } catch (e) { console.warn('[live] early snapshot fail', e); }
+    try {
+      if (!vgLiveShown) { const snap = await loadSnapshot(); if (!vgLiveShown) renderVanguardSnapshot(snap); }
+    } catch (e) { console.warn('[vanguard] early snapshot fail', e); }
+  }, 3000);
+}
+function renderVanguardSnapshot(snap) {
+  if (!snap.vanguard || !(snap.vanguard.sectors || []).length) throw new Error('snapshot no vanguard');
+  renderVanguard(snap.vanguard);
+  document.getElementById('vgMeta').textContent = '快照 · ' + (snap.vanguard.generated_at || '').slice(5, 16) + '（非实时）';
 }
 
 /* ── 强势先锋 5x3 ──────────────────────────────── */
@@ -793,15 +871,14 @@ function renderVanguard(data) {
 async function pollVanguard() {
   try {
     const ind = (lastIndustryList && Date.now() - lastIndustryTs < 60000) ? lastIndustryList : null;
-    const data = await emFetchVanguard(ind, VG_TOP_SECTORS, VG_TOP_STOCKS);
+    const data = await withTimeout(emFetchVanguard(ind, VG_TOP_SECTORS, VG_TOP_STOCKS), LIVE_DEADLINE, '先锋');
+    vgLiveShown = true;
     renderVanguard(data);
   } catch (e) {
     console.warn('[vanguard] eastmoney fail', e);
+    if (vgLiveShown) return;   /* 已有实时先锋，偶发失败保留上一帧，不退回旧快照 */
     try {
-      const snap = await loadSnapshot();
-      if (!snap.vanguard || !(snap.vanguard.sectors || []).length) throw new Error('snapshot no vanguard');
-      renderVanguard(snap.vanguard);
-      document.getElementById('vgMeta').textContent = '快照 · ' + (snap.vanguard.generated_at || '').slice(5, 16) + '（非实时）';
+      renderVanguardSnapshot(await loadSnapshot());
     } catch (e2) {
       console.warn('[vanguard] snapshot fail', e2);
       const rows = document.getElementById('vgRows');
@@ -1099,7 +1176,7 @@ function renderChart(colored) {
 /* ── TOP 榜 ──────────────────────────────────── */
 function updateFlowPanel(colored) {
   const snapshot = colored.map(s => ({
-    name: s.name, color: s.color, v: s.points.length ? s.points[s.points.length-1][1] : 0,
+    name: s.name, color: s.color, v: s.points.length ? s.points[s.points.length-1][1] : (s.net_inflow_yi || 0),
   }));
   const inflow = snapshot.filter(x => x.v > 0).sort((a,b) => b.v - a.v).slice(0, 8);
   const outflow = snapshot.filter(x => x.v < 0).sort((a,b) => a.v - b.v).slice(0, 8);
@@ -1141,6 +1218,7 @@ function setLivePill(status, customText) {
    开盘 9:30 · 午休 11:30-13:00 · 收盘 15:00 · 15:01 起停刷
    交易日次日 9:25 自动唤醒；周末到下周一 9:25 唤醒。
    返回 {delay: ms|null, pill: className, text: 展示文本, nextWakeupTs: Date|null} */
+const ACTIVE_DELAY = 5000;   /* 盘中榜单刷新间隔（原 2s，请求过密易被东财限流） */
 function computeSchedule(now) {
   now = now || new Date();
   const dow = now.getDay();              // 0=Sun 6=Sat
@@ -1167,13 +1245,13 @@ function computeSchedule(now) {
              nextWakeupTs: null };
   }
   if (nowMin < lunchStart) {
-    return { delay: 2000, pill: 'open', text: '实时中', nextWakeupTs: null };
+    return { delay: ACTIVE_DELAY, pill: 'open', text: '实时中', nextWakeupTs: null };
   }
   if (nowMin < lunchEnd) {
     return { delay: 30000, pill: 'lunch', text: '午休 · 13:00 恢复', nextWakeupTs: null };
   }
   if (nowMin < sessionEnd) {
-    return { delay: 2000, pill: 'open', text: '实时中', nextWakeupTs: null };
+    return { delay: ACTIVE_DELAY, pill: 'open', text: '实时中', nextWakeupTs: null };
   }
   // 15:01 之后
   return { delay: null, pill: 'closed', text: '已收盘 · 明早 09:25 自动唤醒',
@@ -1218,21 +1296,22 @@ function humanInterval(ms) {
 let pollTimer = null;
 let nextRefreshCountdown = null;
 let failCount = 0;
+let liveFail = 0;   /* 连续取数失败次数，用于退避 */
 
 async function pollOnce() {
   try {
     /* 主图（东财直连）+ 指数 并行拉；先锋由独立 30s 轮询负责 */
     let data;
-    const [lr, _i] = await Promise.allSettled([ emFetchLive(), pollIndices() ]);
-    if (lr.status === 'fulfilled') {
+    const [lr, _i] = await Promise.allSettled([ withTimeout(emFetchLive(), LIVE_DEADLINE, '东财主图'), pollIndices() ]);
+    if (lr.status === 'fulfilled' && lr.value.count > 0) {
       data = lr.value;
+      liveShown = true; liveFail = 0;
       if (data._industry) { lastIndustryList = data._industry; lastIndustryTs = Date.now(); }
     } else {
-      console.warn('[live] eastmoney fail, use snapshot', lr.reason);
-      const snap = await loadSnapshot();
-      data = snap.live;
-      if (!data || !(data.sectors || []).length) throw new Error('snapshot empty');
-      data = Object.assign({}, data, { source: 'snapshot' });
+      console.warn('[live] eastmoney fail', lr.reason || 'no points');
+      liveFail++;
+      if (liveShown) { failCount++; setLivePill('error', '东财直连中断 · 保留上一帧 · 重试 ' + failCount); return null; }
+      data = snapshotLive(await loadSnapshot());
     }
     failCount = 0;
     applyData(data);
@@ -1275,12 +1354,16 @@ function applyData(data) {
   updateFlowPanel(colored);
 
   /* header meta */
-  const tLast = (colored[0] && colored[0].points.length) ? colored[0].points[colored[0].points.length-1][0] : '—';
+  const withP = colored.find(s => s.points.length);
+  const tLast = withP ? withP.points[withP.points.length-1][0] : '—';
   document.getElementById('tNow').textContent = tLast;
+  document.getElementById('secCnt').textContent = sectors.length;
   document.getElementById('metaLine').innerHTML =
     '<b style="color:var(--accent-gold)">'+(data.date||'—')+'</b> · '
     + (data.count||sectors.length)+' 个板块 · '
     + '末端时点 '+tLast+' · '
+    + (data.source !== 'snapshot' && data.with_points != null && data.with_points < sectors.length
+        ? '<span style="color:#f59e0b">分时曲线已取 ' + data.with_points + '/' + sectors.length + '（其余加载中，排行为实时）</span> · ' : '')
     + '<span style="color:var(--text-muted)">'+(data.source==='snapshot'?'快照生成 ':'东财直连 · 取数 ')+(data.generated_at||'—')+'</span>'
     + staleNote(data);
   document.getElementById('lastUpdate').textContent = new Date().toLocaleTimeString('zh-CN', { hour12: false });
@@ -1294,7 +1377,7 @@ function staleNote(data) {
   const d = new Date();
   const today = d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0');
   let out = '';
-  if (data.source === 'snapshot') out += warn('东财直连失败，显示静态快照（非实时）');
+  if (data.source === 'snapshot') out += warn('实时数据未取到（东财直连中或失败），暂显示静态快照（非实时）');
   if (data.date && data.date !== today) out += warn('非今日数据（' + data.date + '）');
   return out;
 }
@@ -1334,18 +1417,28 @@ function scheduleWakeup(wakeupTs) {
 
 async function mainLoop() {
   const plan = computeSchedule();
+  const onSnapshot = () => !lastDataset || lastDataset.source === 'snapshot';
   if (plan.delay === null) {
-    // 停刷时段：首次打开时拉一次最近交易日数据（盘后/周末也能看到），之后不再打 API
-    if (!lastDataset) await pollOnce();
+    // 停刷时段：拉一次最近交易日数据（盘后/周末也能看到）；拿到实时数据后不再打 API，只有快照时每 60s 重试
+    if (onSnapshot()) await pollOnce();
+    if (onSnapshot()) {
+      setLivePill('error', '实时数据未取到 · 显示快照 · 60 秒后重试');
+      scheduleActivePoll(60000);
+      return;
+    }
     setLivePill(plan.pill, plan.text);
     scheduleWakeup(plan.nextWakeupTs);
     return;
   }
-  // 活跃时段：先打一次，顺便让 market_status 覆盖时段字串（如 API 已知是 lunch/open）
+  // 活跃时段：先打一次
   const serverStatus = await pollOnce();
-  // 以本地时钟为主；服务端 market_status 仅作兜底（不替代客户端停刷决策）
-  setLivePill(plan.pill, plan.text);
-  scheduleActivePoll(plan.delay);
+  // 以本地时钟为主；取数失败/显示快照时保留异常提示，不再被“实时中”覆盖
+  if (serverStatus !== null) {
+    if (onSnapshot()) setLivePill('error', '实时数据未取到 · 显示快照 · 自动重试');
+    else setLivePill(plan.pill, plan.text);
+  }
+  /* 失败退避：10s→20s→40s→60s 封顶，成功即恢复正常间隔 */
+  scheduleActivePoll(liveFail > 0 ? Math.min(60000, 10000 * Math.pow(2, liveFail - 1)) : plan.delay);
 }
 
 /* 页面可见性：隐藏时暂停轮询，显示时立刻重新决策（兼容跨 15:01 / 09:25 边界） */
@@ -1360,6 +1453,7 @@ document.addEventListener('visibilitychange', () => {
 
 /* 启动 */
 initChart();
+showSnapshotIfSlow();
 mainLoop();
 /* 先锋 5x3：开盘后 mainLoop 已经会拉；额外加一次启动拉取 + 30s 兜底轮询，保证盘后 / 周末也能看到上次数据 */
 pollVanguard();
