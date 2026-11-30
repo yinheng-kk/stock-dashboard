@@ -1,0 +1,85 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>中恒电气 002364 · 阿波罗个股看板</title><style>
+  :root{
+    --bg:#0d1117; --panel:#161b22; --panel2:#1c2230; --line:#293040;
+    --gold:#e8b84b; --gold2:#f5d27a; --txt:#e6edf3; --sub:#9aa7b8; --muted:#6b7689;
+    --up:#ff5b5b; --down:#2ecc71; --warn:#ffb454; --good:#5ad1a0; --bad:#ff6b6b;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    background:radial-gradient(1200px 600px at 50% -200px,#1a2233 0%,var(--bg) 60%);
+    color:var(--txt);
+    font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",Segoe UI,sans-serif;
+    line-height:1.7; font-size:15px; padding:0 0 60px;
+  }
+  .wrap{max-width:860px;margin:0 auto;padding:0 16px}
+  header.hero{
+    text-align:center;padding:38px 16px 26px;
+    border-bottom:1px solid var(--line);
+    background:linear-gradient(180deg,rgba(232,184,75,.06),transparent);
+  }
+  .brand{letter-spacing:.5em;color:var(--gold);font-size:13px;margin-bottom:10px}
+  h1{font-size:27px;font-weight:700;letter-spacing:.04em}
+  h1 .code{color:var(--gold);font-size:18px;font-weight:500;margin-left:8px}
+  .meta{color:var(--sub);font-size:13px;margin-top:12px}
+  .pricebar{
+    display:flex;justify-content:center;gap:26px;flex-wrap:wrap;
+    margin-top:18px;padding:14px;border:1px solid var(--line);border-radius:12px;
+    background:var(--panel);max-width:560px;margin-left:auto;margin-right:auto;
+  }
+  .pricebar .item{text-align:center}
+  .pricebar .lbl{font-size:11px;color:var(--muted)}
+  .pricebar .val{font-size:20px;font-weight:700;margin-top:2px}
+  .down{color:var(--up)} /* A股红涨绿跌 */
+  .neg{color:var(--down)}
+  .caveat{
+    margin:22px 0;padding:14px 16px;border-radius:10px;
+    background:rgba(255,180,84,.08);border:1px solid rgba(255,180,84,.3);
+    font-size:13px;color:#ffd9a3;
+  }
+  .caveat b{color:var(--warn)}
+  section.card{
+    background:var(--panel);border:1px solid var(--line);border-radius:14px;
+    padding:18px 20px;margin:16px 0;
+  }
+  .sec-h{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+  .sec-n{
+    min-width:30px;height:30px;border-radius:8px;display:grid;place-items:center;
+    background:linear-gradient(135deg,var(--gold),#b8862f);color:#1a1205;font-weight:800;font-size:15px;
+  }
+  .sec-t{font-size:17px;font-weight:700}
+  .sec-tag{margin-left:auto;font-size:11px;color:var(--muted);border:1px solid var(--line);padding:2px 8px;border-radius:20px}
+  section.card p{color:var(--txt);margin:6px 0}
+  section.card ul{margin:6px 0 6px 4px;list-style:none}
+  section.card li{padding:3px 0 3px 16px;position:relative;color:var(--sub)}
+  section.card li::before{content:"›";position:absolute;left:0;color:var(--gold)}
+  b.hl{color:var(--gold2)}
+  .x{color:var(--bad)} .ok{color:var(--good)}
+  table{width:100%;border-collapse:collapse;margin:10px 0;font-size:13px}
+  th,td{padding:9px 8px;text-align:center;border-bottom:1px solid var(--line)}
+  th{color:var(--gold);font-weight:600;background:rgba(232,184,75,.05)}
+  td.l,th.l{text-align:left}
+  tr.self td{background:rgba(232,184,75,.09);font-weight:600}
+  .pos{color:var(--up)} .negc{color:var(--down)}
+  .compare th:first-child,.compare td:first-child{text-align:left}
+  .logic th{background:rgba(46,204,113,.06)}
+  .logic .good-col{color:var(--good)} .logic .bad-col{color:var(--bad)}
+  .strategy{background:linear-gradient(180deg,rgba(232,184,75,.07),var(--panel))}
+  .lvl{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+  .lvl .chip{flex:1;min-width:120px;text-align:center;padding:12px;border-radius:10px;border:1px solid var(--line);background:var(--panel2)}
+  .lvl .chip .k{font-size:11px;color:var(--muted)}
+  .lvl .chip .v{font-size:19px;font-weight:700;margin-top:3px}
+  .chip.res .v{color:var(--up)} .chip.sup .v{color:var(--down)} .chip.stop .v{color:var(--warn)}
+  .takeaway{border-left:3px solid var(--gold);padding:8px 14px;margin:12px 0;color:var(--gold2);background:rgba(232,184,75,.04)}
+  footer{margin-top:26px;padding:18px;text-align:center;color:var(--muted);font-size:12px;border-top:1px solid var(--line)}
+  .small{font-size:12px;color:var(--muted)}
+</style></head><body>
+<header class="hero"><div class="brand">阿 波 罗 · 个 股 看 板</div>
+<h1>中恒电气<span class="code">002364</span></h1>
+<div class="meta">数据截至 20261130 ｜ 数据中心电源(HVDC/800V直流) ｜ 总市值 ≈128亿 ｜ PE-TTM 95.1 ｜ PB 5.14</div>
+<div class="pricebar">
+<div class="item"><div class="lbl">现价</div><div class="val down">¥22.79 <span style="font-size:13px">6.35%</span></div></div>
+<div class="item"><div class="lbl">换手 / 成交额</div><div class="val" style="font-size:16px">2.52% / 3.1亿</div></div>
+<div class="item"><div class="lbl">综合研判</div><div class="val" style="color:var(--warn);font-size:16px">超跌反弹待确认</div></div>
+</div></header><div class="wrap"><div class="caveat"><b>⚠ 数据口径：</b>行情为2026-11-30午间盘中数据，收盘后会变；技术指标、资金流、估值分位截至11-27收盘；科华数据、科士达5日主力资金缺失；同行表中本股财务指标取数失败，本股财务以个股数据为准；北向资金明细只到2024年8月，已不采用；铜等原材料价格数据未取到；外部新闻取自搜索摘要，未逐篇打开核对</div><section class="card"><div class="sec-h"><div class="sec-n">★</div><div class="sec-t">同行横向对比</div><div class="sec-tag">置顶</div></div><table class="compare"><tr><th>股票</th><th>价</th><th>涨幅</th><th>PE</th><th>PB</th><th>换手</th><th>成交额(亿)</th><th>市值(亿)</th><th>5日主力(亿)</th></tr><tr class="self"><td>中恒电气<br><span class='small'>002364</span></td><td>22.79</td><td class='pos'>6.35%</td><td>95.1</td><td>5.14</td><td>2.52%</td><td>3.1</td><td>128</td><td class='negc'>-0.50</td></tr><tr><td>麦格米特<br><span class='small'>002851</span></td><td>70.34</td><td class='pos'>6.35%</td><td>104.2</td><td>4.66</td><td>4.66%</td><td>15.6</td><td>412</td><td class='pos'>6.49</td></tr><tr><td>科华数据<br><span class='small'>002335</span></td><td>23.90</td><td class='pos'>3.60%</td><td>32.5</td><td>2.71</td><td>2.28%</td><td>3.5</td><td>181</td><td class=''>—</td></tr><tr><td>科士达<br><span class='small'>002518</span></td><td>25.83</td><td class='pos'>3.03%</td><td>22.6</td><td>2.95</td><td>1.34%</td><td>1.9</td><td>150</td><td class=''>—</td></tr></table><div class="takeaway">相对位置：PE约95倍，仅略低于麦格米特(104倍)，远高于科华数据(32倍)和科士达(23倍)；PB 5.14倍为四家最高。市值最小，今日涨幅与麦格米特并列居前。弹性大，估值安全垫薄。</div></section><section class="card"><div class="sec-h"><div class="sec-n">①</div><div class="sec-t">基本面</div><div class="sec-tag">收入快增，现金流和毛利承压</div></div><p>前三季度营收<b class="hl">18.46亿元，同比+30.1%</b>；归母净利润<b class="hl">8128万元，同比+12.0%</b>；扣非7460万元，同比+7.8%。增收明显快于增利。</p><p>第三季度单季营收约5.83亿元(同比约+11%)，归母约2629万元(同比约+5%)，增速比上半年放缓。</p><ul><li>上半年数据中心电源收入8.08亿元，同比+98.5%(公司投资者问答)</li><li>前三季度毛利率约21.4%，去年同期约23.5%</li><li>经营现金流约<b class="hl">-3.2亿元</b>，存货周转天数升至251天</li><li>资产负债率51.4%，速动比率0.92，ROE 3.25%</li></ul></section><section class="card"><div class="sec-h"><div class="sec-n">②</div><div class="sec-t">资金面</div><div class="sec-tag">上周仍净流出</div></div><p>11-27涨停，主力净流入884万元(占比2.15%)；但近5个交易日合计<b class="hl">净流出4961万元</b>。</p><ul><li>11月多数交易日主力净流出、小单净流入</li><li>今天半天成交3.13亿元，11-27全天约4.10亿元，量能放大</li><li>反弹能否持续，要看主力是否连续回流</li></ul></section><section class="card"><div class="sec-h"><div class="sec-n">③</div><div class="sec-t">股东结构</div><div class="sec-tag">大股东稳定，外资减仓</div></div><p>控股股东中恒科技投资持股<b class="hl">35.56%</b>，三季度未变。宁德时代拟以约41亿元增资该控股股东(持股49%)，8月14日签署协议。</p><ul><li>股东户数9.74万户，较6月底减少2.6%，仍偏分散</li><li>香港中央结算减持约52%，剩0.83%</li><li>平安人寿两个账户、第三期员工持股计划新进前十</li><li>据媒体报道(引公司公告)，实控人朱国锭2025年因操纵证券市场罪被判刑并缓刑，属治理风险</li></ul></section><section class="card"><div class="sec-h"><div class="sec-n">④</div><div class="sec-t">估值</div><div class="sec-tag">贵，盈利预测在下调</div></div><p>现价对应<b class="hl">PE-TTM约95倍、PB 5.14倍</b>。截至11-27，PE处于近3年45.8%分位，PB处于59.2%分位。历史上本股估值长期偏高，分位居中不等于便宜。</p><ul><li>东吴证券对2026年每股收益预测：0.45元(4月)→0.32元(8月)→<b class="hl">0.24元</b>(11月)</li><li>同一机构2027年预测：0.80元→0.52元→0.36元</li><li>按0.24元计算，现价对应2026年约95倍</li></ul></section><section class="card"><div class="sec-h"><div class="sec-n">⑤</div><div class="sec-t">期货关联</div><div class="sec-tag">关联弱</div></div><p>公司没有直接对应的期货品种。电源产品用铜、磁性材料和电子元器件，铜价上涨会压成本，但本次未取到相关价格数据，不做量化判断。</p><ul><li>主要驱动是AI数据中心资本开支和直流供电渗透率，不是商品价格</li></ul></section><section class="card"><div class="sec-h"><div class="sec-n">⑥</div><div class="sec-t">技术面</div><div class="sec-tag">下跌趋势中的反弹</div></div><p>现价22.79元，盘中最高22.84元，正顶在<b class="hl">20日均线22.82元</b>附近。60日均线29.13元，中期仍是下跌趋势(60日跌约45%)。</p><ul><li>11-26见低点19.05元，之后两个交易日连续反弹</li><li>5日线20.49、10日线21.24，已站上</li><li>MACD刚小幅金叉(零轴下方)，RSI 35.5(11-27)</li><li>筹码平均成本28.83元，获利盘仅23.9%，上方套牢盘重</li></ul></section><section class="card"><div class="sec-h"><div class="sec-n">⑦</div><div class="sec-t">催化剂</div><div class="sec-tag">板块情绪+产业进展</div></div><p>今天上午科技股整体大涨(科创50涨超4.5%，华为算力、半导体设备领涨)，本股反弹有明显的板块带动。</p><ul><li>800V直流产品处于产业化推进阶段，11-26公司在行业论坛介绍相关方案</li><li>宁德时代入股控股股东及后续资产、人员协同进展(以公告为准)</li><li>11月13日公告收到宁德智享股权回购款约2.79亿元，补充现金</li><li>风险：订单和800V放量慢于预期、毛利率继续下滑</li></ul></section><section class="card"><div class="sec-h"><div class="sec-n">⑧</div><div class="sec-t">矛盾链</div><div class="sec-tag">故事强，报表弱</div></div><p>核心矛盾：<b class="hl">市场按AI电源和宁德协同给高估值，当期利润和现金流还没跟上</b>。</p><ul><li>数据中心电源收入近翻倍，但总利润只增12%</li><li>股价从高位大幅回落，估值仍约95倍</li><li>今天放量反弹，但此前资金持续流出</li></ul><table class="logic"><tr><th class="l">利好一面</th><th class="l">利空一面</th></tr><tr><td class="l good-col">数据中心电源上半年收入同比+98.5%</td><td class="l bad-col">第三季度营收增速放缓到约11%</td></tr><tr><td class="l good-col">宁德时代拟约41亿元入股控股股东</td><td class="l bad-col">协同尚未体现在利润上</td></tr><tr><td class="l good-col">营收同比+30%</td><td class="l bad-col">经营现金流约-3.2亿元，毛利率下降</td></tr><tr><td class="l good-col">机构仍给买入评级</td><td class="l bad-col">同一机构连续下调盈利预测</td></tr><tr><td class="l good-col">低点19.05元后放量反弹</td><td class="l bad-col">60日线和筹码成本都在29元附近，压力重</td></tr></table></section><section class="card strategy"><div class="sec-h"><div class="sec-n">⑨</div><div class="sec-t">操作策略</div><div class="sec-tag">不追高，看22.8能否站稳</div></div><p>当前按<b class="hl">超跌反弹</b>对待。放量收盘站稳23.1元以上，反弹空间看24.8~25.5元、26.3元；冲高回落则回看21.2~21.4元。</p><ul><li>持仓者：24.8~25.5元分批止盈，26.3元附近再减</li><li>收盘跌破20.4元减仓，跌破19.0元止损</li><li>空仓者：等收盘站稳23.1元，或回踩21.3元附近企稳再考虑，仓位要轻</li></ul><div class="lvl"><div class="chip res"><div class="k">强压力(筹码成本/60日线)</div><div class="v">28.8</div></div><div class="chip res"><div class="k">第二止盈</div><div class="v">26.3</div></div><div class="chip res"><div class="k">第一止盈</div><div class="v">24.8~25.5</div></div><div class="chip res"><div class="k">突破确认(收盘站稳)</div><div class="v">23.1</div></div><div class="chip sup"><div class="k">支撑</div><div class="v">21.2~21.4</div></div><div class="chip sup"><div class="k">减仓(收盘破)</div><div class="v">20.4</div></div><div class="chip stop"><div class="k">止损(收盘破)</div><div class="v">19.0</div></div></div></section><div class="takeaway">AI电源逻辑还在，但利润和现金流没跟上；先看22.8~23.1元能否站稳，不追高。</div><footer>阿波罗个股看板 · sacy小助手 · 生成于 2026-11-30 12:29<br>以上仅供参考，不构成投资建议。</footer></div></body></html>
