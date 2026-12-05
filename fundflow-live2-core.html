@@ -38,7 +38,7 @@ body {
   min-height: 640px;
 }
 
-main { max-width: 1280px; margin: 0 auto; padding: 16px 12px 32px; }
+main { max-width: 1680px; margin: 0 auto; padding: 16px 12px 32px; }
 
 .hdr { display: flex; flex-direction: column; gap: 12px; padding: 12px 4px 18px; border-bottom: 1px solid var(--border-soft); }
 .hdr-title { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; }
@@ -107,7 +107,7 @@ main { max-width: 1280px; margin: 0 auto; padding: 16px 12px 32px; }
   font-size: 18px; color: var(--accent-gold); font-weight: 600; letter-spacing: 1px;
   font-variant-numeric: tabular-nums;
 }
-#chart { width: 100%; height: 560px; }
+#chart { width: 100%; height: 760px; }
 
 .ticks { display: flex; justify-content: space-between; padding: 4px 8px 10px; font-size: 10px; color: var(--text-muted); }
 .ticks span { font-variant-numeric: tabular-nums; }
@@ -168,10 +168,12 @@ main > *:nth-child(3) { animation-delay: 0.16s; }
 main > *:nth-child(4) { animation-delay: 0.24s; }
 
 @media (max-width: 480px) {
-  main { padding: 10px 8px 24px; }
+  main { padding: 10px 4px 24px; }
   .hdr h1 { font-size: 17px; }
   .hdr h1 .sub { font-size: 0.58em; }
-  #chart { height: 420px; }
+  #chart { height: 600px; }
+  .chart-topbar { padding-inline: 4px; gap: 6px; flex-wrap: wrap; }
+  .ticks { display: none; }
   .flow-row { font-size: 12px; grid-template-columns: 18px minmax(0, 1fr) auto; }
   .sys-status { gap: 10px; font-size: 11px; padding: 8px 10px; }
 }
@@ -1089,6 +1091,7 @@ function assignColors(sectors) {
 
 /* ── Chart ────────────────────────────────────── */
 let chart = null;
+let chartColors = [];
 let lastDataset = null;
 let colorMap = {};  /* name -> color，保证颜色稳定 */
 
@@ -1097,7 +1100,7 @@ function initChart() {
   document.getElementById('chart').style.height = '';
   document.getElementById('chart').innerHTML = '';
   chart = echarts.init(document.getElementById('chart'), 'dark');
-  window.addEventListener('resize', () => chart && chart.resize());
+
 }
 
 function yRange(sectors) {
@@ -1131,23 +1134,34 @@ function buildSeries(colored) {
 /* CDN unavailable: native SVG keeps the chart and all other modules usable. */
 function renderBasicChart(colored) {
   const box = document.getElementById('chart');
+  // Use CSS pixel dimensions, not a wide fixed viewBox that shrinks on phones.
+  box.style.height = '';
+  const width = Math.max(280, box.clientWidth), height = box.clientHeight;
+  const mobile = width <= 600, left = mobile ? 40 : 55, right = 16;
+  const top = mobile ? 68 : 48, bottom = height - 36;
   const ns = 'http://www.w3.org/2000/svg', svg = document.createElementNS(ns, 'svg');
-  svg.setAttribute('viewBox', '0 0 1000 480'); svg.setAttribute('width','100%'); svg.setAttribute('height','auto'); box.style.height='auto';
+  svg.setAttribute('viewBox', '0 0 ' + width + ' ' + height);
+  svg.setAttribute('width','100%'); svg.setAttribute('height','100%');
   svg.setAttribute('role','img'); svg.setAttribute('aria-label','资金流简版曲线，单位亿元');
-  const yr = yRange(colored), y = v => 430 - (v - yr.min) / (yr.max - yr.min || 1) * 380;
+  const yr = yRange(colored), y = v => bottom - (v - yr.min) / (yr.max - yr.min || 1) * (bottom-top);
+  const x = t => left + TIME_AXIS.indexOf(t) / (TIME_AXIS.length-1) * (width-left-right);
   function node(tag, attrs, text) { const n=document.createElementNS(ns,tag); Object.entries(attrs).forEach(([k,v])=>n.setAttribute(k,v)); if(text)n.textContent=text; svg.appendChild(n); return n; }
-  node('text',{x:55,y:22,fill:'#f59e0b','font-size':14},'简版曲线（图表资源未加载）· 单位：亿元 · 板块明细见 TOP 榜');
+  node('text',{x:left,y:22,fill:'#f59e0b','font-size':12},'简版曲线（图表资源未加载）');
+  node('text',{x:left,y:42,fill:'#aab6c4','font-size':12},'单位：亿元 · 板块明细见下方 TOP 榜');
   for(let i=0;i<=4;i++) { const v=yr.min+(yr.max-yr.min)*i/4;
-    node('line',{x1:55,x2:970,y1:y(v),y2:y(v),stroke:'#283445'});
-    node('text',{x:4,y:y(v)+4,fill:'#aab6c4','font-size':12},v.toFixed(0)); }
-  colored.forEach(s => { const points=s.points.map(([t,v])=>{const i=TIME_AXIS.indexOf(t);return i<0?null:(55+i/(TIME_AXIS.length-1)*915)+','+y(v);}).filter(Boolean);
-    if(points.length) { const line=node('polyline',{points:points.join(' '),fill:'none',stroke:s.color,'stroke-width':1.5}); const title=document.createElementNS(ns,'title');title.textContent=s.name;line.appendChild(title); }
+    node('line',{x1:left,x2:width-right,y1:y(v),y2:y(v),stroke:'#283445'});
+    node('text',{x:left-7,y:y(v)+4,fill:'#aab6c4','font-size':12,'text-anchor':'end'},v.toFixed(0)); }
+  colored.forEach(s => { const points=s.points.map(([t,v])=>TIME_AXIS.indexOf(t)<0?null:x(t)+','+y(v)).filter(Boolean);
+    if(points.length) { const line=node('polyline',{points:points.join(' '),fill:'none',stroke:s.color,'stroke-width':1.6}); const title=document.createElementNS(ns,'title');title.textContent=s.name;line.appendChild(title); }
   });
-  ['09:31','11:30','13:01','15:00'].forEach(t=>node('text',{x:55+TIME_AXIS.indexOf(t)/(TIME_AXIS.length-1)*895,y:458,fill:'#aab6c4','font-size':12},t));
+  const ticks = mobile ? ['09:31','11:30','15:00'] : ['09:31','10:30','11:30','13:30','14:30','15:00'];
+  ticks.forEach((t,i)=>node('text',{x:x(t),y:height-12,fill:'#aab6c4','font-size':12,'text-anchor':i===0?'start':i===ticks.length-1?'end':'middle'},t));
   box.replaceChildren(svg);
 }
 
 function renderChart(colored) {
+  chartColors = colored;
+  const mobileChart = document.getElementById('chart').clientWidth <= 600;
   if (!chart) { renderBasicChart(colored); return; }
   const yr = yRange(colored);
   const opt = {
@@ -1156,10 +1170,10 @@ function renderChart(colored) {
     animationDuration: 400,
     animationDurationUpdate: 500,
     animationEasingUpdate: 'cubicOut',
-    grid: { left: 48, right: 150, top: 20, bottom: 30, containLabel: false },
+    grid: { left: mobileChart ? 42 : 52, right: mobileChart ? 16 : 145, top: 24, bottom: 38, containLabel: false },
     labelLayout: { moveOverlap: 'shiftY' },
     tooltip: {
-      trigger: 'axis',
+      trigger: 'axis', confine: true,
       backgroundColor: 'rgba(15,20,38,0.96)',
       borderColor: 'rgba(246,211,101,0.3)',
       textStyle: { color: '#e8e0d0', fontSize: 12 },
@@ -1182,7 +1196,7 @@ function renderChart(colored) {
       axisLine: { lineStyle: { color: '#2a3a4a' } },
       axisLabel: {
         color: '#8a9aa8', fontSize: 10,
-        interval: (i, v) => ['09:31','10:00','10:30','11:00','11:30','13:01','13:30','14:00','14:30','15:00'].includes(v),
+        interval: (i, v) => (mobileChart ? ['09:31','11:30','15:00'] : ['09:31','10:00','10:30','11:00','11:30','13:30','14:00','14:30','15:00']).includes(v),
       },
       splitLine: { show: false }, axisTick: { show: false },
     },
@@ -1193,10 +1207,20 @@ function renderChart(colored) {
       splitLine: { lineStyle: { color: 'rgba(122,134,154,0.12)', type: 'dashed' } },
       axisTick: { show: false },
     },
-    series: buildSeries(colored),
+    series: buildSeries(colored).map(s => ({...s, endLabel: {...s.endLabel, show: !mobileChart}})),
   };
   chart.setOption(opt, { notMerge: false, replaceMerge: ['series'] });
 }
+
+let chartResizeFrame = null;
+window.addEventListener('resize', () => {
+  if (chartResizeFrame) cancelAnimationFrame(chartResizeFrame);
+  chartResizeFrame = requestAnimationFrame(() => {
+    chartResizeFrame = null;
+    if (chart) chart.resize();
+    if (chartColors.length) renderChart(chartColors);
+  });
+});
 
 /* ── TOP 榜 ──────────────────────────────────── */
 function updateFlowPanel(colored) {
