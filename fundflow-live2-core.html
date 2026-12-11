@@ -808,6 +808,39 @@ function withTimeout(p, ms, label) {
   return Promise.race([p, new Promise((_, rej) => { t = setTimeout(() => rej(new Error(label + ' 超时 ' + ms / 1000 + 's')), ms); })])
     .finally(() => clearTimeout(t));
 }
+/* Historical data is opt-in, never a replacement for today's chart. */
+let historyOptIn = false;
+function chinaToday() {
+  return new Intl.DateTimeFormat('sv-SE', {timeZone:'Asia/Shanghai', year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
+}
+function snapshotDate(data) {
+  const value = String((data && (data.date || data.generated_at)) || '').slice(0,10);
+  return /^\d{4}-\d{2}-\d{2}$/.test(value) ? value : '';
+}
+function needsHistoryConsent(data) { return !snapshotDate(data) || (snapshotDate(data) !== chinaToday() && !historyOptIn); }
+function historyButton(container, retry) {
+  const b = document.createElement('button');
+  b.type = 'button'; b.textContent = '查看历史参考（非今日）';
+  b.style.cssText = 'background:#172033;color:#fbbf24;border:1px solid #596273;border-radius:4px;padding:5px 9px;margin-top:6px;cursor:pointer';
+  b.onclick = () => { historyOptIn = true; retry(); };
+  container.appendChild(b);
+}
+function showUnavailableSnapshot(data) {
+  if (chart) { chart.dispose(); chart = null; }
+  chartColors = []; lastDataset = null;
+  const d = snapshotDate(data) || '日期未知';
+  document.getElementById('chart').innerHTML = '<div class="placeholder">今日资金曲线不可用 · 旧快照未展示</div>';
+  const meta = document.getElementById('metaLine');
+  meta.textContent = '今日数据不可用；可用历史日期：' + d + '。正在尝试实时接口。';
+  if (snapshotDate(data)) historyButton(meta, () => applyData(data));
+  for (const id of ['inflowList','outflowList']) document.getElementById(id).innerHTML = '<div class="placeholder">今日排行不可用</div>';
+  for (const id of ['inflowCnt','outflowCnt']) document.getElementById(id).textContent = '(—)';
+  document.getElementById('tNow').textContent = '—';
+  document.getElementById('secCnt').textContent = '—';
+  document.getElementById('sourceText').textContent = '今日数据不可用';
+  document.getElementById('sourceStatus').className = 'item';
+  setLivePill('error', '今日数据不可用 · 历史 ' + d + ' 未展示');
+}
 function snapshotLive(snap) {
   const data = snap && snap.live;
   if (!data || !(data.sectors || []).length) throw new Error('snapshot empty');
@@ -826,8 +859,16 @@ function showSnapshotIfSlow() {
 }
 function renderVanguardSnapshot(snap) {
   if (!snap.vanguard || !(snap.vanguard.sectors || []).length) throw new Error('snapshot no vanguard');
+  if (needsHistoryConsent(snap.vanguard)) {
+    const rows = document.getElementById('vgRows');
+    rows.innerHTML = '<div class="vg-empty">今日先锋数据不可用；历史快照未展示</div>';
+    const meta = document.getElementById('vgMeta');
+    meta.textContent = '历史日期：' + (snapshotDate(snap.vanguard) || '未知') + ' · 非今日';
+    if (snapshotDate(snap.vanguard)) historyButton(meta, () => renderVanguardSnapshot(snap));
+    return;
+  }
   renderVanguard(snap.vanguard);
-  document.getElementById('vgMeta').textContent = '快照 · ' + (snap.vanguard.generated_at || '').slice(5, 16) + '（非实时）';
+  document.getElementById('vgMeta').textContent = (snapshotDate(snap.vanguard) === chinaToday() ? '当日延迟快照 · ' : '历史参考 · ') + (snap.vanguard.generated_at || '') + '（非实时）';
 }
 
 /* ── 强势先锋 5x3 ──────────────────────────────── */
@@ -1377,10 +1418,12 @@ async function pollOnce() {
 }
 
 function applyData(data) {
+  if (data.source === 'snapshot' && needsHistoryConsent(data)) { showUnavailableSnapshot(data); return; }
   const sectors = data.sectors || [];
   if (!sectors.length) {
     document.getElementById('chart').innerHTML = '<div class="placeholder">当前无数据（可能是非交易时段且尚未抓过）</div>';
-    setLivePill(data.market_status || 'closed');
+    updateFlowPanel([]);
+    setLivePill('error', '数据为空 · 不可用');
     return;
   }
 
@@ -1416,8 +1459,8 @@ function applyData(data) {
     + '<span style="color:var(--text-muted)">'+(data.source==='snapshot'?'快照生成 ':'东财直连 · 取数 ')+(data.generated_at||'—')+'</span>'
     + staleNote(data);
   document.getElementById('lastUpdate').textContent = new Date().toLocaleTimeString('zh-CN', { hour12: false });
-  setLivePill(data.source === 'snapshot' ? 'error' : (data.market_status || 'closed'), data.source === 'snapshot' ? '历史快照 · ' + (data.date || '日期未知') + ' · 非实时' : undefined);
-  document.getElementById('sourceText').textContent = data.source === 'snapshot' ? '历史快照（非实时）' : '东方财富直连';
+  setLivePill(data.source === 'snapshot' ? 'error' : (data.market_status || 'closed'), data.source === 'snapshot' ? (snapshotDate(data) === chinaToday() ? '当日延迟快照 · ' : '历史参考 · ') + (data.date || '日期未知') + ' · 非实时' : undefined);
+  document.getElementById('sourceText').textContent = data.source === 'snapshot' ? (snapshotDate(data) === chinaToday() ? '当日延迟快照（非实时）' : '历史参考（非实时）') : '东方财富直连';
   document.getElementById('sourceStatus').className = data.source === 'snapshot' ? 'item' : 'item ok';
   lastDataset = data;
 }
