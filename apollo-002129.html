@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<!-- 阿波罗看板 CORS 约定：sandbox（源=null）；本页所有数据已内嵌，无运行时跨域取数 -->
+<meta http-equiv="Content-Security-Policy" content="sandbox allow-scripts allow-popups allow-popups-to-escape-sandbox">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TCL中环 002129 · 阿波罗个股看板</title>
+<style>
+  :root{
+    --bg:#0d1117; --panel:#161b22; --panel2:#1c2230; --line:#293040;
+    --gold:#e8b84b; --gold2:#f5d27a; --txt:#e6edf3; --sub:#9aa7b8; --muted:#6b7689;
+    --up:#ff5b5b; --down:#2ecc71; --warn:#ffb454; --good:#5ad1a0; --bad:#ff6b6b;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    background:radial-gradient(1200px 600px at 50% -200px,#1a2233 0%,var(--bg) 60%);
+    color:var(--txt);
+    font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",Segoe UI,sans-serif;
+    line-height:1.7; font-size:15px; padding:0 0 60px;
+  }
+  .wrap{max-width:860px;margin:0 auto;padding:0 16px}
+  header.hero{
+    text-align:center;padding:38px 16px 26px;
+    border-bottom:1px solid var(--line);
+    background:linear-gradient(180deg,rgba(232,184,75,.06),transparent);
+  }
+  .brand{letter-spacing:.5em;color:var(--gold);font-size:13px;margin-bottom:10px}
+  h1{font-size:27px;font-weight:700;letter-spacing:.04em}
+  h1 .code{color:var(--gold);font-size:18px;font-weight:500;margin-left:8px}
+  .meta{color:var(--sub);font-size:13px;margin-top:12px}
+  .pricebar{
+    display:flex;justify-content:center;gap:26px;flex-wrap:wrap;
+    margin-top:18px;padding:14px;border:1px solid var(--line);border-radius:12px;
+    background:var(--panel);max-width:620px;margin-left:auto;margin-right:auto;
+  }
+  .pricebar .item{text-align:center}
+  .pricebar .lbl{font-size:11px;color:var(--muted)}
+  .pricebar .val{font-size:20px;font-weight:700;margin-top:2px}
+  .caveat{
+    margin:22px 0;padding:14px 16px;border-radius:10px;
+    background:rgba(255,180,84,.08);border:1px solid rgba(255,180,84,.3);
+    font-size:13px;color:#ffd9a3;
+  }
+  .caveat b{color:var(--warn)}
+  section.card{
+    background:var(--panel);border:1px solid var(--line);border-radius:14px;
+    padding:18px 20px;margin:16px 0;
+  }
+  .sec-h{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+  .sec-n{
+    min-width:30px;height:30px;border-radius:8px;display:grid;place-items:center;
+    background:linear-gradient(135deg,var(--gold),#b8862f);color:#1a1205;font-weight:800;font-size:15px;
+  }
+  .sec-t{font-size:17px;font-weight:700}
+  .sec-tag{margin-left:auto;font-size:11px;color:var(--muted);border:1px solid var(--line);padding:2px 8px;border-radius:20px}
+  section.card p{color:var(--txt);margin:6px 0}
+  section.card ul{margin:6px 0 6px 4px;list-style:none}
+  section.card li{padding:3px 0 3px 16px;position:relative;color:var(--sub)}
+  section.card li::before{content:"›";position:absolute;left:0;color:var(--gold)}
+  b.hl{color:var(--gold2)}
+  .x{color:var(--bad)} .ok{color:var(--good)}
+  .tw{overflow-x:auto}
+  table{width:100%;border-collapse:collapse;margin:10px 0;font-size:13px}
+  th,td{padding:9px 8px;text-align:center;border-bottom:1px solid var(--line);white-space:nowrap}
+  th{color:var(--gold);font-weight:600;background:rgba(232,184,75,.05)}
+  td.l,th.l{text-align:left}
+  tr.self td{background:rgba(232,184,75,.09);font-weight:600}
+  .pos{color:var(--up)} .negc{color:var(--down)}
+  .logic td{white-space:normal}
+  .logic th{background:rgba(46,204,113,.06)}
+  .logic .good-col{color:var(--good)} .logic .bad-col{color:var(--bad)}
+  .strategy{background:linear-gradient(180deg,rgba(232,184,75,.07),var(--panel))}
+  .lvl{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+  .lvl .chip{flex:1;min-width:130px;text-align:center;padding:12px;border-radius:10px;border:1px solid var(--line);background:var(--panel2)}
+  .lvl .chip .k{font-size:11px;color:var(--muted)}
+  .lvl .chip .v{font-size:17px;font-weight:700;margin-top:3px}
+  .chip.res .v{color:var(--up)} .chip.sup .v{color:var(--down)} .chip.stop .v{color:var(--warn)}
+  .takeaway{border-left:3px solid var(--gold);padding:8px 14px;margin:12px 0;color:var(--gold2);background:rgba(232,184,75,.04)}
+  footer{margin-top:26px;padding:18px;text-align:center;color:var(--muted);font-size:12px;border-top:1px solid var(--line)}
+  .small{font-size:12px;color:var(--muted)}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="brand">阿 波 罗 · 个 股 看 板</div>
+  <h1>TCL中环<span class="code">002129</span></h1>
+  <div class="meta">行情为 2026-12-24（周四）14:11 盘中快照，非收盘 ｜ 技术指标截至 12-23 收盘 ｜ 财务截至 2026 Q3 ｜ 原名「中环股份」｜ 光伏硅片/组件 + 半导体材料 ｜ 总股本≈40.43亿 ｜ 总市值 302.8亿</div>
+  <div class="pricebar">
+    <div class="item"><div class="lbl">盘中价（12-23 收 7.90）</div><div class="val negc">￥7.49 <span style="font-size:13px">-5.19%</span></div></div>
+    <div class="item"><div class="lbl">PE-TTM / PB（归母口径）</div><div class="val"><span class="x">亏损</span> / 1.78</div></div>
+    <div class="item"><div class="lbl">综合研判</div><div class="val" style="color:var(--warn);font-size:16px">亏损收窄但毛利仍负<br>筹码几乎全被套·不追</div></div>
+  </div>
+</header>
+<div class="wrap">
+<div class="caveat"><b>数据口径先说清：</b>
+① 行情为 12-24 14:11 盘中快照，收盘后会变；均线/RSI/MACD 为 12-23 收盘口径。
+② 财务为 2026 Q3 累计口径。数据源的毛利率、净利润增速返回空值（<b>未取得</b>），表中毛利率是我用「营收与营业成本」<b>自算</b>的（不含税金及附加和各项费用），不是披露值。
+③ PB 1.78 是归属母公司口径；指标表里「每股净资产(调整前)」8.07 含少数股东权益，不能与现价直接相除。
+④ <b>多晶硅期货行情本次未取得</b>；今日下跌的原因<b>没查到明确消息</b>；新闻只读到标题，未读正文。
+⑤ 研报前 5 条均来自国金证券，盈利预测是单一券商口径。</div>
+<section class='card'><div class='sec-h'><div class='sec-n'>★</div><div class='sec-t'>同行横向对比</div><div class='sec-tag'>光伏链 3 只同行</div></div><div class='tw'><table><tr><th class='l'>名称</th><th>价</th><th>涨幅</th><th>PE-TTM</th><th>PB</th><th>PB 3年分位</th><th>换手</th><th>成交额</th><th>市值</th><th>5日主力</th><th>前三季净利率</th><th>前三季营收同比</th></tr><tr class='self'><td class='l'>TCL中环</td><td>7.49</td><td class='negc'>-5.19%</td><td>-3.76<span class='small'>(亏)</span></td><td>1.78</td><td>80.5%</td><td>1.82%</td><td>5.63亿</td><td>302.8亿</td><td class='pos'>+922万</td><td class='negc'>-20.8%</td><td class='pos'>+9.0%</td></tr><tr><td class='l'>隆基绿能</td><td>10.13</td><td class='negc'>-2.78%</td><td>-9.93<span class='small'>(亏)</span></td><td>1.66</td><td>8.5%</td><td>0.72%</td><td>5.60亿</td><td>767.7亿</td><td class='negc'>-3.81亿</td><td class='negc'>-11.3%</td><td class='negc'>-13.8%</td></tr><tr><td class='l'>通威股份</td><td>11.43</td><td class='negc'>-2.64%</td><td>-4.66<span class='small'>(亏)</span></td><td>1.68</td><td>33.3%</td><td>0.60%</td><td>3.10亿</td><td>514.6亿</td><td class='negc'>-1.22亿</td><td class='negc'>-15.3%</td><td class='negc'>-9.7%</td></tr><tr><td class='l'>晶澳科技</td><td>4.87</td><td class='negc'>-1.42%</td><td>-3.44<span class='small'>(亏)</span></td><td>0.88</td><td>0.0%</td><td>1.07%</td><td>1.73亿</td><td>161.2亿</td><td class='negc'>-1.41亿</td><td class='negc'>-13.1%</td><td class='negc'>-23.6%</td></tr></table></div><p class='small'>各只行情取自 14:11～14:13 的快照，时点略有先后；5日主力为截至 12-23 的合计；净利率、营收同比为 2026 前三季累计。</p><div class='takeaway'><b>相对位置：</b>今日四只全跌，中环跌幅最大。估值上 PB 与隆基、通威接近，但<b>自身 3 年 PB 分位 80.5%，四只中最高</b>（隆基 8.5%、通威 33.3%、晶澳 0%）；盈利上<b>净利率 -20.8% 最差</b>，但<b>营收 +9.0% 是唯一增长</b>；资金上 5 日主力净流入 +921 万是唯一为正，量级很小，主要来自 12-21 一天。结论：估值不便宜、盈利最弱、营收增长最好。</div></section><section class='card'><div class='sec-h'><div class='sec-n'>1</div><div class='sec-t'>基本面</div><div class='sec-tag'>2026 Q3 · 自算毛利率</div></div><div class='tw'><table><tr><th class='l'>报告期（累计）</th><th>营收(亿)</th><th>营业成本(亿)</th><th>自算毛利率</th><th>归母净利(亿)</th><th>资产减值(亿)</th><th>财务费用(亿)</th></tr><tr><td class='l'>2025 H1</td><td>134.0</td><td>144.1</td><td class='negc'>-7.6%</td><td class='negc'>-42.42</td><td>-15.93</td><td>7.4</td></tr><tr><td class='l'>2025 前三季</td><td>215.7</td><td>229.2</td><td class='negc'>-6.2%</td><td class='negc'>-57.77</td><td>-19.22</td><td>11.0</td></tr><tr><td class='l'>2025 全年</td><td>290.5</td><td>309.0</td><td class='negc'>-6.4%</td><td class='negc'>-92.64</td><td>-39.11</td><td>15.8</td></tr><tr><td class='l'>2026 Q1</td><td>65.5</td><td>71.1</td><td class='negc'>-8.6%</td><td class='negc'>-16.47</td><td>-4.49</td><td>3.6</td></tr><tr><td class='l'>2026 H1</td><td>143.1</td><td>157.0</td><td class='negc'>-9.7%</td><td class='negc'>-32.04</td><td>-9.75</td><td>7.0</td></tr><tr><td class='l'>2026 前三季</td><td>235.1</td><td>252.4</td><td class='negc'>-7.3%</td><td class='negc'>-45.56</td><td>-12.42</td><td>11.6</td></tr></table></div><div class='tw'><table><tr><th class='l'>单季（累计相减自算）</th><th>营收(亿)</th><th>自算毛利率</th><th>归母净利(亿)</th></tr><tr><td class='l'>2025 Q3 单季</td><td>81.7</td><td class='negc'>-4.1%</td><td class='negc'>-15.34</td></tr><tr><td class='l'>2026 Q1 单季</td><td>65.5</td><td class='negc'>-8.6%</td><td class='negc'>-16.47</td></tr><tr><td class='l'>2026 Q2 单季</td><td>77.7</td><td class='negc'>-10.5%</td><td class='negc'>-15.57</td></tr><tr><td class='l'>2026 Q3 单季</td><td>92.0</td><td class='negc'>-3.7%</td><td class='negc'>-13.52</td></tr></table></div><ul><li>营收：前三季 235.1 亿，同比 +9.0%；Q3 单季 92.0 亿，同比 +12.6%。</li><li>亏损：前三季归母 -45.56 亿，去年同期 -57.77 亿，收窄约 12.2 亿；Q3 单季 -13.52 亿，好于 Q2 的 -15.57 亿和去年 Q3 的 -15.34 亿。</li><li>毛利：自算毛利率 H1 为 -9.7%，Q3 单季收窄到 -3.7%，但去年 Q3 为 -4.1%，同比只小幅好转；<b>营业成本仍高于营收</b>。</li><li>非经常损益：扣非净利前三季 -51.5 亿，比归母 -45.56 亿更差，说明约 5.9 亿亏损被非经常性收益抵掉（自算差值）。</li><li>偿债：资产负债率 73.4%（2025 年末 66.7%），流动比率 0.85（低于 1）；前三季每股经营现金流 0.11 元，为正。</li></ul><div class='takeaway'>亏损在收窄、Q3 毛利环比明显改善，但主业仍是负毛利，杠杆在上升，经营拐点还没被数据证实。</div></section><section class='card'><div class='sec-h'><div class='sec-n'>2</div><div class='sec-t'>资金面与筹码</div><div class='sec-tag'>东财 · 截至 12-23</div></div><div class='tw'><table><tr><th class='l'>日期</th><th>主力净流入</th><th>主力净占比</th><th>收盘</th><th>涨跌幅</th></tr><tr><td class='l'>12-14</td><td class='pos'>+2251万</td><td class='pos'>+6.24%</td><td>7.84</td><td class='pos'>+1.55%</td></tr><tr><td class='l'>12-15</td><td class='negc'>-1661万</td><td class='negc'>-6.61%</td><td>7.82</td><td class='negc'>-0.26%</td></tr><tr><td class='l'>12-16</td><td class='pos'>+2573万</td><td class='pos'>+3.51%</td><td>8.01</td><td class='pos'>+2.43%</td></tr><tr><td class='l'>12-17</td><td class='negc'>-1945万</td><td class='negc'>-4.70%</td><td>7.92</td><td class='negc'>-1.12%</td></tr><tr><td class='l'>12-18</td><td class='negc'>-2783万</td><td class='negc'>-10.34%</td><td>7.87</td><td class='negc'>-0.63%</td></tr><tr><td class='l'>12-21</td><td class='pos'>+1.52亿</td><td class='pos'>+23.05%</td><td>8.21</td><td class='pos'>+4.32%</td></tr><tr><td class='l'>12-22</td><td class='negc'>-3911万</td><td class='negc'>-11.95%</td><td>8.12</td><td class='negc'>-1.10%</td></tr><tr><td class='l'>12-23</td><td class='negc'>-5609万</td><td class='negc'>-17.31%</td><td>7.90</td><td class='negc'>-2.71%</td></tr></table></div><ul><li>近 8 个交易日主力合计 +4085 万；12-21 一天 +1.52 亿（涨 4.32%），扣掉这一天后其余 7 日合计约 -1.11 亿。随后 12-22、12-23 连续净流出，今日（12-24）资金流盘后才更新，未入表。</li><li>筹码（12-24 盘中）：<b>获利盘仅 1.42%</b>，平均成本 8.83 元；90% 筹码在 7.66～10.55 元（集中度 15.87%），70% 筹码在 7.82～9.61 元。现价已低于 90% 筹码区间下沿，上方几乎全是套牢盘。</li></ul><div class='takeaway'>资金有试探（12-21），但没有接力；反弹每到 8.2～8.8 元区域都要消化大量套牢盘。</div></section><section class='card'><div class='sec-h'><div class='sec-n'>3</div><div class='sec-t'>股东结构</div><div class='sec-tag'>十大流通股东 2026-09-30</div></div><div class='tw'><table><tr><th>名次</th><th class='l'>股东</th><th>持股(万股)</th><th>占总股本</th><th>增减</th></tr><tr><td>1</td><td class='l'>TCL科技集团(天津)有限公司</td><td>110,628</td><td>27.36%</td><td>不变</td></tr><tr><td>2</td><td class='l'>TCL科技集团股份有限公司</td><td>10,300</td><td>2.55%</td><td>不变</td></tr><tr><td>3</td><td class='l'>香港中央结算有限公司</td><td>9,470</td><td>2.34%</td><td>-1872685</td></tr><tr><td>4</td><td class='l'>上海信羲投资管理有限公司-上海信羲麒麟松一号私募证券投资基金</td><td>4,367</td><td>1.08%</td><td>6299400</td></tr><tr><td>5</td><td class='l'>深圳蓝宝石私募证券投资基金管理有限公司-蓝宝石鲲鹏1号私募证券投资基金</td><td>3,214</td><td>0.79%</td><td>不变</td></tr><tr><td>6</td><td class='l'>深圳蓝宝石私募证券投资基金管理有限公司-蓝宝石知行2号私募证券投资基金</td><td>3,031</td><td>0.75%</td><td>300</td></tr><tr><td>7</td><td class='l'>柯妙容</td><td>2,984</td><td>0.74%</td><td>不变</td></tr><tr><td>8</td><td class='l'>贾昭学</td><td>2,755</td><td>0.68%</td><td>不变</td></tr><tr><td>9</td><td class='l'>柯允君</td><td>2,127</td><td>0.53%</td><td>不变</td></tr><tr><td>10</td><td class='l'>雷皓钦</td><td>1,944</td><td>0.48%</td><td>不变</td></tr></table></div><p>TCL 系两家合计 <b class='hl'>29.91%</b>，均「不变」；前十合计约 37.3%。</p><div class='tw'><table><tr><th class='l'>统计截止日</th><th>股东户数</th><th>较上期</th><th>户均持股市值</th></tr><tr><td class='l'>2026-02-28</td><td>304,021</td><td class='pos'>+19.2%</td><td>13.7万</td></tr><tr><td class='l'>2026-03-31</td><td>288,844</td><td class='negc'>-5.0%</td><td>12.3万</td></tr><tr><td class='l'>2026-06-30</td><td>353,722</td><td class='pos'>+22.5%</td><td>13.7万</td></tr><tr><td class='l'>2026-09-30</td><td>272,357</td><td class='negc'>-23.0%</td><td>13.7万</td></tr></table></div><div class='takeaway'>Q3 户数减少 23%，但同一统计区间内股价也跌了约 23.5%（接口口径），户数下降不能简单解读为主力吸筹。</div></section><section class='card'><div class='sec-h'><div class='sec-n'>4</div><div class='sec-t'>估值</div><div class='sec-tag'>亏损·PE 失效</div></div><ul><li>PE-TTM -3.76（亏损，无意义）。PB 1.78（12-24 盘中，归母口径）；12-23 收盘口径 1.88。</li><li>PB 近 3 年分位 <b class='hl'>80.5%</b>，上市以来分位 34.4%（2178 个交易日）。PE 分位接口为空（<b>未取得</b>）。</li><li>国金证券 11-02 预测 EPS：2026 年 -1.42、2027 年 +0.59、2028 年 +1.086 元。按今日 7.49 元自算：2027 年约 12.7 倍、2028 年约 6.9 倍。<b>前提是 2027 年真转盈，且只是单一券商预测。</b></li><li>公司公告回购约 5 亿元、约 5509 万股（11-26 报道标题），自算均价约 9.08 元，现价比它低约 17.5%。</li></ul></section><section class='card'><div class='sec-h'><div class='sec-n'>5</div><div class='sec-t'>期货关联</div><div class='sec-tag'>本次未取得</div></div><p>多晶硅期货主力合约的行情本次没取到（新浪接口返回空），按纪律不估算、不推断。需要时我再换数据源补取。</p><p class='small'>可参考的只有新闻标题：证券时报 11-16「硅片供需偏紧格局有望延续」、新京报 11-17「一边光伏出清、一边硅片回暖」。标题不等于数据，未读正文。</p></section><section class='card'><div class='sec-h'><div class='sec-n'>6</div><div class='sec-t'>技术面</div><div class='sec-tag'>12-23 收盘口径</div></div><div class='tw'><table><tr><th>收盘</th><th>MA5</th><th>MA10</th><th>MA20</th><th>MA60</th><th>MA120</th><th>MA250</th></tr><tr><td>7.90</td><td>8.0</td><td>7.92</td><td>7.86</td><td>8.56</td><td>9.12</td><td>9.22</td></tr></table></div><ul><li>RSI14 47.7；MACD DIF -0.112、DEA -0.184、柱 +0.144。量比（5日/20日）0.75，缩量。</li><li>区间：20 日 7.22～8.25，60 日 7.22～10.31，250 日 7.22～12.44。涨跌幅：5 日 -1.37%、20 日 +2.20%、60 日 -14.87%、250 日 -15.87%。</li><li>今日盘中：开 8.02、高 8.03、低 7.47，现 7.49，振幅 7.09%，<b>冲高回落</b>，已跌破 MA20（7.86）；距 60/250 日低点 7.22 约 3.7%。</li></ul><div class='takeaway'>12-23 收盘价在 MA5～MA20 之间缠绕，但仍在 MA60/120/250 之下，中期仍是空头排列；今日放量冲高后回落，短线转弱。</div></section><section class='card'><div class='sec-h'><div class='sec-n'>7</div><div class='sec-t'>催化剂</div><div class='sec-tag'>仅读标题</div></div><ul><li><b>回购：</b>11-26 报道已斥资约 5 亿元回购约 5509 万股（上海证券报）。</li><li><b>加码半导体硅片子公司：</b>11-17～11-20 多家媒体报道拟发行股份收购少数股权、管理层回应增持；国金 11-02 研报称此举强化半导体材料控制、增厚归母利润。</li><li><b>BC 组件新品：</b>12-02/12-03 发布 TCL Solar C3 系列、2384×1303mm 尺寸 BC 组件，预计明年一季度全线达产。</li><li><b>订单：</b>11-19 四个标段入围中能建 2026—2027 年度光伏组件集采（人民财讯）。</li><li><b>待核实：</b>发行股份收购的定价、摊薄比例、审批进度，我没读到正文，不下结论。</li><li><b>下一个观察点：</b>2026 年度业绩预告，亏损公司通常在 1 月底前披露。</li></ul></section><section class='card logic'><div class='sec-h'><div class='sec-n'>8</div><div class='sec-t'>矛盾链</div><div class='sec-tag'>看多逻辑 vs 反证</div></div><div class='tw'><table class='logic'><tr><th class='l'>看多逻辑</th><th class='l'>现实 / 反证</th><th class='l'>判断</th></tr><tr><td class='l good-col'>营收 +9.0%，Q3 亏损环比收窄（-15.6→-13.5 亿）</td><td class='l bad-col'>自算毛利率仍为负（前三季约 -7.3%），前三季亏 45.6 亿</td><td class='l'>拐点未证实</td></tr><tr><td class='l good-col'>国金预测 2027 年转盈（EPS 0.59）</td><td class='l bad-col'>单一券商；负债率升到 73.4%，流动比率 0.85</td><td class='l'>转盈靠预测，偿债压力在上升</td></tr><tr><td class='l good-col'>TCL 系持股 29.9% 稳定，公司回购约 5 亿元</td><td class='l bad-col'>回购均价约 9.1 元，现价 7.49；获利盘仅 1.4%，平均成本 8.83</td><td class='l'>托底信号有，但上方套牢盘很重</td></tr><tr><td class='l good-col'>半导体材料盈利领先、控股增强</td><td class='l bad-col'>发行股份收购的摊薄未核实；光伏主业仍在拖累</td><td class='l'>待核实</td></tr><tr><td class='l good-col'>12-21 主力净流入 1.52 亿，涨 4.32%</td><td class='l bad-col'>随后 2 日净流出，今日冲高回落</td><td class='l'>试探后没有接力</td></tr></table></div></section><section class='card strategy'><div class='sec-h'><div class='sec-n'>9</div><div class='sec-t'>操作策略与价位</div><div class='sec-tag'>研究参考·非买卖建议</div></div><div class='lvl'><div class='chip res'><div class='k'>止盈位 第一档</div><div class='v'>8.21～8.25</div></div><div class='chip res'><div class='k'>止盈位 第二档</div><div class='v'>8.56～8.83</div></div><div class='chip res'><div class='k'>止盈位 第三档</div><div class='v'>9.2～9.6</div></div><div class='chip sup'><div class='k'>支撑</div><div class='v'>7.22</div></div><div class='chip stop'><div class='k'>破位</div><div class='v'>收盘破 7.22</div></div></div><ul><li><b>价位怎么来的：</b>8.21～8.25 是 12-21 收盘价与 20 日高点；8.56～8.83 是 MA60 与筹码平均成本；9.2～9.6 是回购均价附近与 70% 筹码区间上沿；7.22 是 60 日与 250 日共同低点。都是技术位推导，不是预测。</li><li><b>不追的理由：</b>盘中已跌破 MA20，量比 0.75 缩量，获利盘仅 1.4%，反弹每一档都有套牢盘。</li><li><b>持仓者：</b>反弹到上面几档时按自己的仓位纪律分批处理；收盘跌破 7.22 视为中期破位，需要重新评估。仓位和买卖由你自己决定。</li><li><b>转强信号：</b>收盘站稳 8.00 以上，并且主力连续净流入；基本面看毛利转正、资产负债率回落。</li><li><b>转弱信号：</b>收盘破 7.22；或出现发行股份摊薄、业绩预告大幅低于预期。</li></ul></section>
+<footer>数据来源：腾讯行情（qt.gtimg.cn）、东方财富（资金/筹码/研报/新闻）、AKShare（估值/财务）｜生成于 2026-12-24 ｜ 研究参考，不构成投资建议｜缺失字段均已标注，未做估算填补</footer>
+</div></body></html>
